@@ -12,9 +12,23 @@ class RateLimitedError extends CredentialsSignin {
   code = "rate_limited";
 }
 
+// アカウント統合2回目(ログインの共通化、docs/specs/20261116-account-unification-round2-login.md)。
+// user-site・planner-siteがCookieのdomainを.shiorietrip.comにすると、同じサブドメインである
+// admin.shiorietrip.comにもそのCookieが届いてしまう。名前を明確に分け、admin-siteが
+// user/planner用のCookieを誤って読まないようにする(domainは指定しない。ホスト限定のまま)
+const IS_PROD_DOMAIN = process.env.VERCEL_ENV === "production";
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // 管理者権限は影響が大きいため、ログインの有効期間を短くしておく
   session: { strategy: "jwt", maxAge: 8 * 60 * 60 },
+  cookies: IS_PROD_DOMAIN
+    ? {
+        sessionToken: {
+          name: "__Secure-admin-session-token",
+          options: { httpOnly: true, sameSite: "lax", path: "/", secure: true },
+        },
+      }
+    : undefined,
   pages: {
     signIn: "/login",
   },
