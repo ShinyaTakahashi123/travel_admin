@@ -24,7 +24,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   cookies: IS_PROD_DOMAIN
     ? {
         sessionToken: {
-          name: "__Secure-admin-session-token",
+          // __Host-は、domainを指定しない・path=/・secureのすべてを満たすときだけ使える、
+          // より厳しいCookieの印(セキュリティ推奨2026-11-16)。admin-siteの設定はすでに
+          // この条件を満たしている
+          name: "__Host-admin-session-token",
           options: { httpOnly: true, sameSite: "lax", path: "/", secure: true },
         },
       }
