@@ -6,7 +6,7 @@
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import type { DraftItinerary, DraftSpot, Mark, TransitMode } from "./draft-schema";
+import type { DraftItinerary, DraftSpot, Mark, PointSource, TransitMode } from "./draft-schema";
 import wordRules from "./word-rules.json";
 
 export function sha256OfFile(path: string): string {
@@ -50,7 +50,82 @@ function looksLikeDmsConversion(deg: number): boolean {
   return Math.abs(tenthArcsec - nearestInt) < 0.02;
 }
 
-function checkCoordinate(spot: DraftSpot, label: string, warnings: string[]) {
+let lastOsmCallAt = 0;
+async function throttleOsm(): Promise<void> {
+  const wait = lastOsmCallAt + 1100 - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastOsmCallAt = Date.now();
+}
+
+// OSMの名前のある地物(node/way)の元の値を取る(7章の注: DMS?は目安で、OSMの元の点と
+// 6けたに丸めて同じなら誤検出ではない)。会員・メールアドレスはUser-Agentに入れない
+const OSM_UA = "shiorie-draft-checker/1.0";
+
+async function fetchOverpassWayCenter(id: string): Promise<{ lat: number; lng: number } | null> {
+  try {
+    await throttleOsm();
+    const res = await fetch("https://overpass-api.de/api/interpreter", {
+      method: "POST",
+      headers: { "User-Agent": OSM_UA, "Content-Type": "text/plain" },
+      body: `[out:json];way(${id});out center;`,
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const el = json.elements?.[0];
+    if (!el?.center) return null;
+    return { lat: el.center.lat, lng: el.center.lon };
+  } catch {
+    return null;
+  }
+}
+
+// Nominatimのlookup(osm_ids=W<id>)が返す中心は、Overpassのout center(外枠の中心)とは
+// 別の計算(centroid)のことがあり、7章のとおり制作はこれまでNominatimの値を使ってきた
+// (2026-11-06、企画運営の指摘。貴船神社本宮・詩仙堂がOverpassの値とだけ比べると不一致になった)
+async function fetchNominatimWayCenter(id: string): Promise<{ lat: number; lng: number } | null> {
+  try {
+    await throttleOsm();
+    const res = await fetch(`https://nominatim.openstreetmap.org/lookup?osm_ids=W${id}&format=json`, { headers: { "User-Agent": OSM_UA, "Accept-Language": "ja" } });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const el = json?.[0];
+    if (!el) return null;
+    return { lat: Number(el.lat), lng: Number(el.lon) };
+  } catch {
+    return null;
+  }
+}
+
+// DMS?の誤検出確認で比べる、OSMの元の値の候補一覧。nodeは1つ、wayはOverpassとNominatimの
+// 両方を候補にし、どちらかと6けたで一致すればよいことにする
+async function fetchOsmCandidatePoints(source: PointSource): Promise<{ lat: number; lng: number }[]> {
+  if (source.kind === "osm_node") {
+    try {
+      await throttleOsm();
+      const res = await fetch(`https://api.openstreetmap.org/api/0.6/node/${source.id}.json`, { headers: { "User-Agent": OSM_UA } });
+      if (!res.ok) return [];
+      const json = await res.json();
+      const el = json.elements?.[0];
+      if (!el) return [];
+      return [{ lat: el.lat, lng: el.lon }];
+    } catch {
+      return [];
+    }
+  }
+  if (source.kind === "osm_way") {
+    // 2つの問い合わせを順に行い、throttleOsm()が間隔を確実に空けられるようにする(並列にしない)
+    const overpass = await fetchOverpassWayCenter(source.id);
+    const nominatim = await fetchNominatimWayCenter(source.id);
+    return [overpass, nominatim].filter((p): p is { lat: number; lng: number } => p !== null);
+  }
+  return [];
+}
+
+function round6(n: number): number {
+  return Math.round(n * 1e6) / 1e6;
+}
+
+async function checkCoordinate(spot: DraftSpot, label: string, warnings: string[], notices: string[]) {
   const { lat, lng, source } = spot.point;
   if (lat < 24 || lat > 46) {
     if (lng >= 24 && lng <= 46) warnings.push(`${label}: 座標 緯度${lat}が範囲外(24〜46)。緯度と経度が入れかわっている疑いがあります`);
@@ -64,8 +139,28 @@ function checkCoordinate(spot: DraftSpot, label: string, warnings: string[]) {
   if (decimalPlaces(lng) > 6) warnings.push(`${label}: 経度${lng}の小数が6けたを超えています`);
   if (decimalPlaces(lat) < 4) warnings.push(`${label}: 緯度${lat}の小数が浅すぎます(目安4けた以上)`);
   if (decimalPlaces(lng) < 4) warnings.push(`${label}: 経度${lng}の小数が浅すぎます(目安4けた以上)`);
-  if (looksLikeDmsConversion(lat)) warnings.push(`${label}: 緯度${lat}が度分秒をそのまま直した値(0.1秒きざみ)の疑いがあります。DMS?`);
-  if (looksLikeDmsConversion(lng)) warnings.push(`${label}: 経度${lng}が度分秒をそのまま直した値(0.1秒きざみ)の疑いがあります。DMS?`);
+
+  const dmsLat = looksLikeDmsConversion(lat);
+  const dmsLng = looksLikeDmsConversion(lng);
+  if (dmsLat || dmsLng) {
+    // point.sourceがOSMのnode/wayなら、OSMの元の値(wayはOverpassの中心・Nominatimの中心の
+    // どちらも候補にする)を取り、6けたに丸めて同じかどうかで⚠(本当にDMSの疑いがある)か
+    // ℹ(OSMの本物の点で、6けたの丸めがたまたまDMSの形になっただけ)かを分ける
+    const candidates = source.kind === "osm_node" || source.kind === "osm_way" ? await fetchOsmCandidatePoints(source) : [];
+    const matched = candidates.find((osm) => round6(osm.lat) === round6(lat) && round6(osm.lng) === round6(lng));
+    if (candidates.length > 0) {
+      if (matched) {
+        notices.push(`${label}: 座標が度分秒をそのまま直した値の形に見えますが、OSMの元の値(${source.kind} ${(source as { id: string }).id})を6けたに丸めると今の値と同じです。DMS?は誤検出`);
+      } else {
+        if (dmsLat) warnings.push(`${label}: 緯度${lat}が度分秒をそのまま直した値(0.1秒きざみ)の疑いがあります。DMS?(OSMの元の値と不一致)`);
+        if (dmsLng) warnings.push(`${label}: 経度${lng}が度分秒をそのまま直した値(0.1秒きざみ)の疑いがあります。DMS?(OSMの元の値と不一致)`);
+      }
+    } else {
+      if (dmsLat) warnings.push(`${label}: 緯度${lat}が度分秒をそのまま直した値(0.1秒きざみ)の疑いがあります。DMS?`);
+      if (dmsLng) warnings.push(`${label}: 経度${lng}が度分秒をそのまま直した値(0.1秒きざみ)の疑いがあります。DMS?`);
+    }
+  }
+
   if (source.kind === "osm_node" || source.kind === "osm_way") {
     if (!source.id?.trim()) warnings.push(`${label}: 点の出どころ(${source.kind})のidが空です`);
   } else if (source.kind === "gsi" || source.kind === "exception") {
@@ -180,11 +275,24 @@ async function routeMeasure(
 
 async function measureOneLeg(
   label: string,
-  leg: { mode: TransitMode; min: number },
+  leg: { mode: TransitMode; min: number; basis?: { kind: "official"; sourceUrl: string; note?: string } },
   from: { lat: number; lng: number },
   to: { lat: number; lng: number },
   warnings: string[],
+  notices: string[],
 ) {
+  // 万博記念公園の中央口→太陽の塔のように、OSMの歩きの経路が有料区域の門などでつながらず
+  // 大きく遠回りに出る区間。公式の案内で分を決めたと書かれていれば、経路の計算での短すぎの
+  // ⚠は出さず、出典つきのℹ(人が確かめる注意)にする(2026-11-06、企画運営の依頼)
+  if (leg.basis) {
+    // 鞍馬寺→奥の院魔王殿のように、公式の案内による区間は、徒歩25分超えの注意も
+    // ⚠でなくℹにする(2026-11-06、企画運営の依頼)
+    if (leg.mode === "walk" && leg.min > 25) notices.push(`${label}: 徒歩${leg.min}分(25分を超えていますが、公式の案内による値のため人が確かめる注意のみ)`);
+    notices.push(
+      `${label}: ${leg.mode}${leg.min}分は公式の案内による値(${leg.basis.sourceUrl}${leg.basis.note ? `、${leg.basis.note}` : ""})。経路の計算は行っていません。人が確かめてください`,
+    );
+    return;
+  }
   if (leg.mode === "walk") {
     if (leg.min > 25) warnings.push(`${label}: 徒歩${leg.min}分(25分を超えています)`);
     const measured = await routeMeasure(from.lat, from.lng, to.lat, to.lng, "foot");
@@ -212,7 +320,7 @@ async function checkLegDurations(day: DraftSpot[], dayNumber: number, warnings: 
     const label = `${dayNumber}日目 ${prev.name}→${cur.name}`;
 
     if (cur.legs.length <= 1) {
-      for (const leg of cur.legs) await measureOneLeg(label, leg, prev.point, cur.point, warnings);
+      for (const leg of cur.legs) await measureOneLeg(label, leg, prev.point, cur.point, warnings, notices);
       continue;
     }
 
@@ -228,7 +336,7 @@ async function checkLegDurations(day: DraftSpot[], dayNumber: number, warnings: 
     }
     const segPoints = [prev.point, ...cur.legs.slice(0, -1).map((l) => l.waypoint!), cur.point];
     for (let li = 0; li < cur.legs.length; li++) {
-      await measureOneLeg(`${label}(区間${li + 1}/${cur.legs.length})`, cur.legs[li], segPoints[li], segPoints[li + 1], warnings);
+      await measureOneLeg(`${label}(区間${li + 1}/${cur.legs.length})`, cur.legs[li], segPoints[li], segPoints[li + 1], warnings, notices);
     }
   }
 }
@@ -236,6 +344,10 @@ async function checkLegDurations(day: DraftSpot[], dayNumber: number, warnings: 
 // ============================================================
 // 5. メモの分と区間の分の整合
 // ============================================================
+// 移動の手段を言う言い方。「〇〇線で」「〇〇電車で」は路線名を問わず「線で」「電車で」で終わる形で拾う
+// (2026-11-06、企画運営の依頼。東京の下書きで「都営大江戸線で」「叡山電車で」などがひっかからなかった)
+const TRANSIT_VERB_PATTERN = /歩いて|車で|線で|電車で|地下鉄で|バスで|モノレールで/;
+
 function extractMinutesNear(text: string, verbPattern: RegExp): number[] {
   const re = new RegExp(`(?:${verbPattern.source})(?:およそ)?(\\d+)分`, "g");
   const out: number[] = [];
@@ -264,7 +376,7 @@ function checkMemoMinutesConsistency(day: DraftSpot[], dayNumber: number, warnin
     // メモが短いと、80字の切り出しに結びの「この後は、…」まで入り込み、次の区間の分を誤って拾う
     const closingInOpening = cur.memo.indexOf("この後は");
     const openingSlice = cur.memo.slice(0, closingInOpening === -1 ? 80 : Math.min(80, closingInOpening));
-    const openingMins = [...extractMinutesNear(openingSlice, /歩いて|車で/), ...extractTotalMinutes(openingSlice)];
+    const openingMins = [...extractMinutesNear(openingSlice, TRANSIT_VERB_PATTERN), ...extractTotalMinutes(openingSlice)];
     if (openingMins.length === 0) {
       warnings.push(`${label}: ${cur.name}の書き出しに移動の分の記載が見当たりません`);
       // 駐車場までの徒歩+運転のように、区間(legs)が複数のときは、内訳をそれぞれ書く形(「車でおよそ9分、
@@ -278,7 +390,7 @@ function checkMemoMinutesConsistency(day: DraftSpot[], dayNumber: number, warnin
       warnings.push(`${label}: ${prev.name}の結びに「この後は、…」の一文が見当たりません`);
     } else {
       const closingTail = prev.memo.slice(closingIdx);
-      const closingMins = [...extractMinutesNear(closingTail, /歩いて|車で/), ...extractTotalMinutes(closingTail)];
+      const closingMins = [...extractMinutesNear(closingTail, TRANSIT_VERB_PATTERN), ...extractTotalMinutes(closingTail)];
       if (closingMins.length === 0) {
         warnings.push(`${label}: ${prev.name}の結びに移動の分の記載が見当たりません`);
       } else if (!closingMins.includes(actual) && closingMins.reduce((a, b) => a + b, 0) !== actual) {
@@ -355,7 +467,19 @@ function distanceM(lat1: number, lng1: number, lat2: number, lng2: number): numb
   return 6371000 * 2 * Math.asin(Math.sqrt(a));
 }
 
-export async function checkSimilarItineraries(draft: DraftItinerary, warnings: string[]): Promise<void> {
+type ExistingSpot = { name: string; lat: unknown; lng: unknown };
+
+function samePlace(ds: DraftSpot, es: ExistingSpot): boolean {
+  if (es.lat === null || es.lng === null) return false;
+  if (es.name.trim() === ds.name.trim()) return true;
+  return distanceM(ds.point.lat, ds.point.lng, Number(es.lat), Number(es.lng)) <= 200;
+}
+
+// 2026-11-06 企画運営の依頼(仕様書20261106-similar-check-relax.md)で、京都・大阪・東京のように
+// 行き先が重なりやすい地域でも登録できるよう、「ある1日の行き先の並びが、公開中・承認待ちの
+// しおりのある1日の並びと、同じ数・同じ順番で全部同じ場所」のときだけ⚠(登録を止める)にし、
+// それ以外のただの重なりはℹ(人が確かめる注意。登録は止めない)に下げた
+export async function checkSimilarItineraries(draft: DraftItinerary, warnings: string[], notices: string[]): Promise<void> {
   try {
     const { prisma } = await import("../../src/lib/prisma");
     const existing = await prisma.itinerary.findMany({
@@ -364,29 +488,43 @@ export async function checkSimilarItineraries(draft: DraftItinerary, warnings: s
         id: true,
         title: true,
         status: true,
-        days: { select: { spots: { select: { name: true, lat: true, lng: true } } } },
+        days: { select: { dayNumber: true, spots: { orderBy: { orderNo: "asc" }, select: { name: true, lat: true, lng: true } } } },
       },
     });
+
+    // ⚠: 下書きのある1日の並びが、既存のしおりのある1日の並びと、同じ数・同じ順番で全部同じ場所
+    draft.days.forEach((draftDay, di) => {
+      for (const it of existing) {
+        for (const exDay of it.days) {
+          if (exDay.spots.length !== draftDay.length) continue;
+          const allSame = draftDay.every((ds, idx) => samePlace(ds, exDay.spots[idx]));
+          if (allSame) {
+            warnings.push(
+              `似たしおり(移動ルートが同じ): ${di + 1}日目が、${it.id.slice(0, 8)}[${it.status}]「${it.title}」の${exDay.dayNumber}日目と同じ数(${draftDay.length}か所)・同じ順番・同じ場所`,
+            );
+          }
+        }
+      }
+    });
+
+    // ℹ: それ以外の、行き先単位の重なり(今までどおりの一覧の形)
     const draftSpots = draft.days.flat();
     const byItinerary = new Map<string, { title: string; status: string; overlaps: string[] }>();
     for (const it of existing) {
       const spots = it.days.flatMap((d) => d.spots);
       for (const ds of draftSpots) {
         for (const es of spots) {
-          if (es.lat === null || es.lng === null) continue;
+          if (!samePlace(ds, es)) continue;
+          const entry = byItinerary.get(it.id) ?? { title: it.title, status: it.status, overlaps: [] };
           const sameName = es.name.trim() === ds.name.trim();
-          const near = distanceM(ds.point.lat, ds.point.lng, Number(es.lat), Number(es.lng)) <= 200;
-          if (sameName || near) {
-            const entry = byItinerary.get(it.id) ?? { title: it.title, status: it.status, overlaps: [] };
-            const detail = sameName ? `${ds.name}(同じ名前)` : `${ds.name}≈${es.name}(200m以内)`;
-            if (!entry.overlaps.includes(detail)) entry.overlaps.push(detail);
-            byItinerary.set(it.id, entry);
-          }
+          const detail = sameName ? `${ds.name}(同じ名前)` : `${ds.name}≈${es.name}(200m以内)`;
+          if (!entry.overlaps.includes(detail)) entry.overlaps.push(detail);
+          byItinerary.set(it.id, entry);
         }
       }
     }
     for (const [id, e] of byItinerary) {
-      warnings.push(`似たしおり: ${id.slice(0, 8)}[${e.status}]「${e.title}」と重なり${e.overlaps.length}件(${e.overlaps.join("、")})`);
+      notices.push(`似たしおり: ${id.slice(0, 8)}[${e.status}]「${e.title}」と重なり${e.overlaps.length}件(${e.overlaps.join("、")})。同じ場所の点がそろっているか・文を写していないかを確かめてください`);
     }
   } catch (err) {
     warnings.push(`似たしおりの確認: 本番/開発の読み取りができませんでした(${(err as Error).message.slice(0, 200)})。あとで必ず確認する`);
@@ -434,17 +572,18 @@ export async function runChecks(draft: DraftItinerary, opts: RunChecksOptions = 
   checkWords(draft.title, "題", warnings);
   checkWords(draft.description, "説明文", warnings);
 
-  draft.days.forEach((day, di) => {
+  for (let di = 0; di < draft.days.length; di++) {
+    const day = draft.days[di];
     const dayNumber = di + 1;
-    day.forEach((spot) => {
-      checkCoordinate(spot, `${dayNumber}日目 ${spot.name}`, warnings);
+    for (const spot of day) {
+      await checkCoordinate(spot, `${dayNumber}日目 ${spot.name}`, warnings, notices);
       checkFixedSentences(spot, `${dayNumber}日目 ${spot.name}`, warnings);
       checkWords(spot.memo, `${dayNumber}日目 ${spot.name}のメモ`, warnings);
-    });
+    }
     checkTimeContinuity(day, dayNumber, warnings);
     checkDayFrame(day, di, totalDays, draft.nights, warnings);
     checkMemoMinutesConsistency(day, dayNumber, warnings);
-  });
+  }
 
   for (let di = 0; di < draft.days.length; di++) {
     await checkLegDurations(draft.days[di], di + 1, warnings, notices);
@@ -452,7 +591,7 @@ export async function runChecks(draft: DraftItinerary, opts: RunChecksOptions = 
 
   checkPhotos(draft, warnings);
 
-  if (!opts.skipSimilar) await checkSimilarItineraries(draft, warnings);
+  if (!opts.skipSimilar) await checkSimilarItineraries(draft, warnings, notices);
 
   return { warnings, notices };
 }
