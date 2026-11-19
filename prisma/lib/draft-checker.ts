@@ -345,11 +345,17 @@ async function checkLegDurations(day: DraftSpot[], dayNumber: number, warnings: 
 // 5. メモの分と区間の分の整合
 // ============================================================
 // 移動の手段を言う言い方。「〇〇線で」「〇〇電車で」は路線名を問わず「線で」「電車で」で終わる形で拾う
-// (2026-11-06、企画運営の依頼。東京の下書きで「都営大江戸線で」「叡山電車で」などがひっかからなかった)
-const TRANSIT_VERB_PATTERN = /歩いて|車で|線で|電車で|地下鉄で|バスで|モノレールで/;
+// (2026-11-06、企画運営の依頼。東京の下書きで「都営大江戸線で」「叡山電車で」などがひっかからなかった)。
+// 「タクシーで」は2026-11-19、制作補助2の指摘(案Cの登別・洞爺湖の下書きで「タクシーで約10分」が
+// 拾えなかった)で追加。「車で」は入っていたが「タクシーで」は別の言い方のため拾えていなかった
+const TRANSIT_VERB_PATTERN = /歩いて|車で|タクシーで|線で|電車で|地下鉄で|バスで|モノレールで/;
 
 function extractMinutesNear(text: string, verbPattern: RegExp): number[] {
-  const re = new RegExp(`(?:${verbPattern.source})(?:およそ)?(\\d+)分`, "g");
+  // itinerary-rules.md 147〜148行目: 結びの文は「およそ」(例:「歩いておよそ〇分」)、
+  // 書き出しの文は「約」(例:「歩いて約〇分」)が決まりの例。どちらも認める
+  // (2026-11-19、制作補助2の指摘で「タクシーで約10分」が拾えないことが判明。
+  // これまで「およそ」しか認めておらず、書き出しの決まりの例の形を取り落としていた)
+  const re = new RegExp(`(?:${verbPattern.source})(?:およそ|約)?(\\d+)分`, "g");
   const out: number[] = [];
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) out.push(Number(m[1]));
