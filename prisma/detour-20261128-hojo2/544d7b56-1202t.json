@@ -1,0 +1,195 @@
+{
+ "itineraryId": "544d7b56-ea2f-4a06-b47a-56c787c367bc",
+ "title": "善光寺と地獄谷野猿公苑、湯田中渋温泉郷をめぐる1泊2日",
+ "dayNumber": 2,
+ "before": [
+  {
+   "id": "654bb77b-c6d9-4463-a20b-8ebbb3bfd852",
+   "name": "和光庵",
+   "time": "08:40",
+   "stay": 20,
+   "legs": []
+  },
+  {
+   "id": "d5f71613-faac-4554-a60a-c10b48385cbc",
+   "name": "地獄谷野猿公苑",
+   "time": "10:02",
+   "stay": 86,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 4
+    },
+    {
+     "mode": "other",
+     "min": 17
+    },
+    {
+     "mode": "bus",
+     "min": 6,
+     "line": "上林線"
+    },
+    {
+     "mode": "walk",
+     "min": 35
+    }
+   ]
+  },
+  {
+   "id": "257161af-dde3-4b67-8cda-f0681b6db010",
+   "name": "長野駅のあたりで昼食",
+   "time": "13:20",
+   "stay": 40,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 35
+    },
+    {
+     "mode": "other",
+     "min": 7
+    },
+    {
+     "mode": "bus",
+     "min": 14,
+     "line": "上林線"
+    },
+    {
+     "mode": "other",
+     "min": 7
+    },
+    {
+     "mode": "train",
+     "min": 46
+    },
+    {
+     "mode": "walk",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "9863b046-62e2-46a9-930e-eb9054c8786f",
+   "name": "西光寺",
+   "time": "14:08",
+   "stay": 20,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "7841c98d-36fb-4fe2-b14c-f678d56f7269",
+   "name": "善光寺",
+   "time": "14:50",
+   "stay": 100,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 22
+    }
+   ]
+  }
+ ],
+ "after": [
+  {
+   "id": "654bb77b-c6d9-4463-a20b-8ebbb3bfd852",
+   "name": "和光庵",
+   "time": "08:40",
+   "stay": 20,
+   "legs": []
+  },
+  {
+   "id": "d5f71613-faac-4554-a60a-c10b48385cbc",
+   "name": "地獄谷野猿公苑",
+   "time": "10:02",
+   "stay": 86,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 4
+    },
+    {
+     "mode": "other",
+     "min": 17
+    },
+    {
+     "mode": "bus",
+     "min": 6,
+     "line": "上林線"
+    },
+    {
+     "mode": "walk",
+     "min": 35
+    }
+   ]
+  },
+  {
+   "id": "257161af-dde3-4b67-8cda-f0681b6db010",
+   "name": "長野駅のあたりで昼食",
+   "time": "13:20",
+   "stay": 40,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 35
+    },
+    {
+     "mode": "other",
+     "min": 7
+    },
+    {
+     "mode": "bus",
+     "min": 14,
+     "line": "上林線"
+    },
+    {
+     "mode": "other",
+     "min": 7
+    },
+    {
+     "mode": "train",
+     "min": 46
+    },
+    {
+     "mode": "walk",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "9863b046-62e2-46a9-930e-eb9054c8786f",
+   "name": "西光寺",
+   "time": "14:08",
+   "stay": 20,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "7841c98d-36fb-4fe2-b14c-f678d56f7269",
+   "name": "善光寺",
+   "time": "14:50",
+   "stay": 100,
+   "legs": [
+    {
+     "mode": "walk",
+     "min": 22
+    }
+   ]
+  }
+ ],
+ "memo": {
+  "7841c98d-36fb-4fe2-b14c-f678d56f7269": [
+   [
+    "冬は本堂内陣・お戒壇巡りの拝観が16:00までなので、先に本堂内陣とお戒壇巡りを拝観してから、山門の楼上や経蔵を拝観しましょう。",
+    "冬は本堂内陣・お戒壇巡りの拝観が早めに終わるので、先に本堂内陣とお戒壇巡りを拝観してから、山門の楼上や経蔵を拝観しましょう。拝観の時間は、公式の案内で確かめましょう。"
+   ]
+  ]
+ }
+}
