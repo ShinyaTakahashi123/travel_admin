@@ -1,0 +1,217 @@
+{
+ "itineraryId": "d0407258-4c18-434a-b83b-606ef8859b6d",
+ "title": "指宿温泉、天然砂むし風呂「砂楽」を体験する定番日帰りプラン",
+ "dayNumber": 1,
+ "before": [
+  {
+   "id": "e4b00eba-0b53-4c9c-b1ad-42dab5823fff",
+   "name": "指宿温泉 砂むし会館 砂楽",
+   "time": "09:00",
+   "stay": 70,
+   "legs": []
+  },
+  {
+   "id": "f8dd0c97-cb6a-4329-b104-4f6ec737a2ca",
+   "name": "時遊館COCCOはしむれ",
+   "time": "10:18",
+   "stay": 45,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "a88ada7f-28bb-49f6-bb67-0633fd933f53",
+   "name": "薩摩伝承館",
+   "time": "11:14",
+   "stay": 60,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 11
+    }
+   ]
+  },
+  {
+   "id": "aec44b88-8ee8-4f1c-a854-53fcadac5dfc",
+   "name": "魚見岳展望台",
+   "time": "12:31",
+   "stay": 40,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 17
+    }
+   ]
+  },
+  {
+   "id": "0af78c9c-8df2-4a77-afd3-512617abfa2c",
+   "name": "池田のあたりで昼食",
+   "time": "13:41",
+   "stay": 45,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "id": "ae715847-9636-4d94-9ea7-1b08b522c227",
+   "name": "池田湖",
+   "time": "14:33",
+   "stay": 55,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 7
+    }
+   ]
+  },
+  {
+   "id": "aac09bda-fda0-47e6-b201-f6b8c06dad32",
+   "name": "殿様湯",
+   "time": "15:49",
+   "stay": 30,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 21
+    }
+   ]
+  }
+ ],
+ "after": [
+  {
+   "id": "e4b00eba-0b53-4c9c-b1ad-42dab5823fff",
+   "name": "指宿温泉 砂むし会館 砂楽",
+   "time": "09:00",
+   "stay": 70,
+   "legs": []
+  },
+  {
+   "id": "f8dd0c97-cb6a-4329-b104-4f6ec737a2ca",
+   "name": "時遊館COCCOはしむれ",
+   "time": "10:18",
+   "stay": 45,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "a88ada7f-28bb-49f6-bb67-0633fd933f53",
+   "name": "薩摩伝承館",
+   "time": "11:14",
+   "stay": 60,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 11
+    }
+   ]
+  },
+  {
+   "id": "aec44b88-8ee8-4f1c-a854-53fcadac5dfc",
+   "name": "魚見岳展望台",
+   "time": "12:31",
+   "stay": 40,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 17
+    }
+   ]
+  },
+  {
+   "id": "0af78c9c-8df2-4a77-afd3-512617abfa2c",
+   "name": "池田のあたりで昼食",
+   "time": "13:41",
+   "stay": 45,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "id": "ae715847-9636-4d94-9ea7-1b08b522c227",
+   "name": "池田湖",
+   "time": "14:34",
+   "stay": 55,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "aac09bda-fda0-47e6-b201-f6b8c06dad32",
+   "name": "殿様湯",
+   "time": "15:52",
+   "stay": 30,
+   "legs": [
+    {
+     "mode": "car",
+     "min": 23
+    }
+   ]
+  }
+ ],
+ "memo": {
+  "ae715847-9636-4d94-9ea7-1b08b522c227": [
+   [
+    "池田のあたりから車で7分ほど、",
+    "池田のあたりから車で8分ほど、"
+   ]
+  ],
+  "aac09bda-fda0-47e6-b201-f6b8c06dad32": [
+   [
+    "池田湖から車で21分ほど、",
+    "池田湖から車で23分ほど、"
+   ]
+  ]
+ },
+ "points": {
+  "ae715847-9636-4d94-9ea7-1b08b522c227": {
+   "before": [
+    31.234872,
+    130.563758
+   ],
+   "after": [
+    31.247358,
+    130.545912
+   ],
+   "pm": {
+    "id": "cb322a53-06f0-4006-bdd9-b016d1fafb0c",
+    "before": [
+     31.234872,
+     130.563758
+    ],
+    "positionSource": "osm",
+    "alsoSpots": [
+     {
+      "id": "1dfad4a1-f940-4579-b149-e82678a02d0c",
+      "before": [
+       31.234872,
+       130.563758
+      ]
+     },
+     {
+      "id": "6280cb9f-3b97-40a8-b02c-9de1fae93c2a",
+      "before": [
+       31.247042,
+       130.545423
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

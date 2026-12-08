@@ -11,7 +11,10 @@
  * - その日のスポットの今の並び(id と名前)が、JSON の before と同じであること
  * - 今の到着時刻・滞在・区間が JSON の before と同じであること
  * - メモの置きかえの「元の文」が、今のメモにちょうど1回だけあること
- * - 並べたあとのスポットの集まりが、今の集まりと同じであること(足す・消すはしない)
+ * - 並べたあとのスポットの集まりが、今の集まりから remove を除いたものと同じであること(足すはしない)
+ * - remove(外すスポット)は、企画運営の判断があったときだけ書く(2026-12-08 180bc90c 小樽市総合博物館本館)。
+ *   外すスポットの写真の行・区間は一緒に消える(Photo・SpotTransitLeg は onDelete: Cascade)。
+ *   写真がしおりの表紙(thumbnailUrl)に使われているとき・コピー先の写真があるときは止める
  * - 説明文を直すときは、今の説明文が JSON の description.before と同じであること(法務 2026-11-28 指摘)
  *
  * 使い方(共有の admin-site で):
@@ -41,6 +44,8 @@ type Spec = {
   points?: Record<string, { before: [number, number]; after: [number, number]; pm?: { id: string; before: [number, number]; positionSource: string; category?: { before: string | null; after: string }; alsoSpots?: { id: string; before: [number, number] }[] } }>;
   // 昼食のスポットを通り道の上に替えるとき(企画運営 2026-12-02 d0407258・66782e35)。名前・住所・点を替え、PlaceMaster のつながりを外す(PM は消さない)
   replace?: Record<string, { before: { name: string; address: string | null; lat: number; lng: number; placeMasterId: string | null }; after: { name: string; address: string | null; lat: number; lng: number } }>;
+  // その日から外すスポット(企画運営の判断があったときだけ。2026-12-08 180bc90c)。photos は今の写真の行の数
+  remove?: { id: string; name: string; photos: number }[];
 };
 
 const [specPath, ...flags] = process.argv.slice(2);
@@ -135,8 +140,38 @@ async function main() {
       throw new Error(`替えるスポットが${readback ? "書いたあと" : "今"}の値と違います\n  DB : ${JSON.stringify(now)}\n  期待: ${JSON.stringify(w)}`);
     console.log(`[スポットを替える] ${rid}\n  前: ${JSON.stringify(r.before)}\n  後: ${JSON.stringify({ ...r.after, placeMasterId: null })}${readback ? " (読み戻しOK)" : ""}`);
   }
-  const ids = new Set(spec.before.map((s) => s.id));
-  if (spec.after.length !== ids.size || !spec.after.every((s) => ids.has(s.id))) throw new Error("並べたあとのスポットの集まりが、今と違います");
+  const removeIds = new Set((spec.remove ?? []).map((r) => r.id));
+  for (const r of spec.remove ?? []) {
+    const b = spec.before.find((x) => x.id === r.id);
+    if (!b || b.name !== r.name) throw new Error(`外すスポットが before にありません: ${r.id} ${r.name}`);
+    const now = await prisma.spot.findUnique({ where: { id: r.id }, include: { photos: { include: { _count: { select: { copiedPhotos: true } } } }, transitLegs: { orderBy: { orderNo: "asc" } } } });
+    if (readback) {
+      if (now) throw new Error(`外したはずのスポットが残っています: ${r.id} ${r.name}`);
+      const left = await prisma.photo.count({ where: { spotId: r.id } });
+      if (left) throw new Error(`外したスポットの写真の行が残っています: ${left}`);
+      console.log(`[外したスポット] ${r.name} ${r.id}: スポット・写真の行・区間は残っていません (読み戻しOK)`);
+      continue;
+    }
+    if (!now) throw new Error(`外すスポットがありません: ${r.id}`);
+    if (now.photos.length !== r.photos) throw new Error(`${r.name}: 写真の行の数が違います DB=${now.photos.length} 期待=${r.photos}`);
+    for (const p of now.photos) {
+      if (p.url === itin.thumbnailUrl) throw new Error(`${r.name}: 写真がしおりの表紙に使われています。先に表紙を替えてください`);
+      if (p._count.copiedPhotos) throw new Error(`${r.name}: 写真にコピー先があります(${p._count.copiedPhotos})`);
+    }
+    console.log(`[外すスポット] ${r.name} ${r.id}（写真の行 ${now.photos.length} 枚も消える。表紙ではない・コピー先なし）`);
+    for (const p of now.photos)
+      console.log(`  消える写真の行: ${p.id} ${decodeURIComponent(decodeURIComponent(p.url.split("/").pop() ?? ""))}（作者 ${p.author ?? "-"}・${p.license ?? "-"}）`);
+    console.log(`  消える区間(このスポットへ来る移動): [${legStr(now.transitLegs)}]`);
+    const bi = spec.before.findIndex((x) => x.id === r.id);
+    const prev = spec.before[bi - 1], next = spec.before[bi + 1];
+    console.log(`  前後: ${prev ? prev.name : "(なし)"} → [外す] ${r.name} → ${next ? next.name : "(なし。この日の最後)"}`);
+    if (next) {
+      const na = spec.after.find((x) => x.id === next.id);
+      console.log(`  つなぎ直し: ${next.name} へ来る移動 [${specLegStr(next.legs)}] → [${na ? specLegStr(na.legs) : "?"}]`);
+    } else console.log(`  つなぎ直し: あとに続くスポットはない。前の ${prev?.name ?? "-"} がこの日の最後になる（結びの文はメモの置きかえで直す）`);
+  }
+  const ids = new Set(spec.before.map((s) => s.id).filter((id) => !removeIds.has(id)));
+  if (spec.after.length !== ids.size || !spec.after.every((s) => ids.has(s.id))) throw new Error("並べたあとのスポットの集まりが、今から remove を除いたものと違います");
   for (const a of spec.after) {
     const b = spec.before.find((x) => x.id === a.id)!;
     const rep = spec.replace?.[a.id];
@@ -158,8 +193,10 @@ async function main() {
   const n = Math.max(spec.before.length, spec.after.length);
   for (let i = 0; i < n; i++) {
     const b = spec.before[i], a = spec.after[i];
+    const bs = b ? `${b.time} ${b.name} [${specLegStr(b.legs)}]` : "(なし)";
+    if (!a) { console.log(`  ${i + 1}. ${bs}  →  (なし)`); continue; }
     const sb = spec.before.find((x) => x.id === a.id)!.stay;
-    console.log(`  ${i + 1}. ${b.time} ${b.name} [${specLegStr(b.legs)}]  →  ${a.time} ${a.name} [${specLegStr(a.legs)}] (${sb === a.stay ? `${a.stay}分` : `滞在 ${sb}→${a.stay}分`})`);
+    console.log(`  ${i + 1}. ${bs}  →  ${a.time} ${a.name} [${specLegStr(a.legs)}] (${sb === a.stay ? `${a.stay}分` : `滞在 ${sb}→${a.stay}分`})`);
   }
   if (spec.description) console.log(`
 [説明文]
@@ -169,6 +206,7 @@ async function main() {
   console.log("\n[メモ]");
   for (const s of day.spots) {
     const reps = spec.memo[s.id] ?? [];
+    if (removeIds.has(s.id)) { if (reps.length) throw new Error(`${s.name}: 外すスポットのメモは直せません`); continue; }
     newMemo[s.id] = applyMemo(s.memo ?? "", reps, s.name);
     if (reps.length) {
       console.log(`\n■ ${s.name}`);
@@ -215,7 +253,7 @@ async function main() {
             },
           },
         })),
-        { tx },
+        { tx, remove: [...removeIds] },
       );
     },
     { timeout: 60000 },
