@@ -1,0 +1,178 @@
+{
+  "title": "鹿島神宮・香取神宮・息栖神社をめぐる、東国三社の初詣日帰りプラン",
+  "description": "鹿島神宮・香取神宮・息栖神社の東国三社と、水郷の町並みが残る佐原をめぐる日帰りプランです。新年の参拝にも向いています。",
+  "nights": 0,
+  "seasons": ["winter"],
+  "tagNames": ["定番観光"],
+  "purposeNames": ["神社"],
+  "prefectureName": "茨城県",
+  "areaNames": [],
+  "cover": {
+    "commonsFile": "Kashima-jingu honden.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kashima-jingu_honden.JPG",
+    "author": "Saigen Jiro",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "citations": [
+    { "url": "https://kashimajingu.jp/about/御由緒・御祭神/", "excerpt": "鹿島神宮御創建の歴史は初代神武天皇の御代にさかのぼります。" },
+    { "url": "https://katori-jingu.or.jp/about/history/", "excerpt": "特に『神宮』の御称号（明治以前には伊勢・香取・鹿島のみ）を以て奉祀されており、中世以降は下総国の一宮" },
+    { "url": "https://www.city.kamisu.ibaraki.jp/kanko_sports/culture/1002532/1002533.html", "excerpt": "2000年以上の歴史をもつ息栖神社(いきすじんじゃ)は、鹿島神宮・香取神宮とともに東国三社のひとつとして数えられた由緒ある神社です。" }
+  ],
+  "days": [
+    [
+      {
+        "name": "佐原の町並み",
+        "time": "09:24",
+        "stayDurationMin": 75,
+        "memo": "JR佐原駅に9時ごろ着いたら、駅の近くでレンタカーを借りましょう(手続きはおよそ15分)。年末年始の営業は、お店の案内で確かめましょう。そこから車でおよそ3分の駐車場に止め、歩いておよそ6分で佐原の町並みに着きます。市街地を流れる小野川沿いには、利根川の舟運で栄えた商家の町並みが今も残り、平成8年(1996)12月には関東地方で初めての例として国の重要伝統的建造物群保存地区に選定されたとされています。今も人が暮らす町並みです。家の敷地に入ったり、住民の方を撮ったりしないようにしましょう。この後は、歩いておよそ6分の駐車場へ。車でおよそ13分の駐車場から、歩いておよそ2分で香取神宮へ向かいましょう。",
+        "legs": [],
+        "point": {
+          "lat": 35.890579,
+          "lng": 140.498586,
+          "source": { "kind": "exception", "reason": "小野川沿いの町並み。同じ場所は同じ点を使う決まりにより、公開中のしおり2b2188a6で使われている点をそのまま再利用" }
+        },
+        "photos": [],
+        "marks": [],
+        "hours": { "note": "町並みのため区分なし", "sourceUrl": "https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kantou/sawara.htm" },
+        "citations": [
+          { "url": "https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kantou/sawara.htm", "excerpt": "市街地を流れる小野川沿いには水運で栄えた商家の町並みが今も残されており、平成８年１２月に関東地方で初めて国の重要伝統的建造物群保存地区に選定されました。" }
+        ]
+      },
+      {
+        "name": "香取神宮",
+        "time": "11:00",
+        "stayDurationMin": 90,
+        "memo": "佐原の町並みから歩いておよそ6分の駐車場へ。車でおよそ13分の駐車場から、歩いておよそ2分で香取神宮に着きます。経津主大神(ふつぬしのおおかみ)を祭神とし、明治より前には伊勢・香取・鹿島の三社だけに「神宮」の称号が許されたと伝わる、下総国一宮です。現在の本殿・楼門は、元禄13年(1700)に徳川幕府の手で造営されたもので、ともに国の重要文化財に指定されています。楼門内には随身像が安置され、楼上の額は東郷平八郎の筆によるものです。参道の奥の森には、経津主大神の荒御魂を祀る奥宮や、地中深く埋まり地震を鎮めていると伝えられる要石もあります。鹿島神宮の要石と対をなすと伝えられ、地震を起こすとされた大鯰の頭と尾を押さえているとの言い伝えが残ります。年末年始は、参拝の時間や交通の規制が変わることがあるので、公式の案内で確かめましょう。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、歩いておよそ9分、香取神宮前バス停のあたりへ向かいましょう。",
+        "legs": [
+          { "mode": "walk", "min": 6, "waypoint": { "lat": 35.889102, "lng": 140.500062, "note": "佐原の駐車場(way287716680)" } },
+          { "mode": "car", "min": 13, "waypoint": { "lat": 35.885230, "lng": 140.527877, "note": "香取神宮の駐車場(way184949696)" } },
+          { "mode": "walk", "min": 2 }
+        ],
+        "point": {
+          "lat": 35.885691,
+          "lng": 140.528773,
+          "source": { "kind": "osm_way", "id": "1225590124", "note": "香取神宮(place_of_worship)。公開中のしおり2b2188a6と同じ点(同じ場所は同じ点)。総門まで約37mのため門を別の点にする必要なし(内容確認2の判断)" }
+        },
+        "photos": [
+          {
+            "commonsFile": "Katori-jingu honden.JPG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katori-jingu_honden.JPG",
+            "author": "Saigen Jiro",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        ],
+        "marks": ["shrine"],
+        "hours": { "note": "参拝自由。授与所・御朱印受付8:30-17:00(祈祷受付16:30まで、宝物受付16:00まで)。休みの記載なし", "sourceUrl": "https://katori-jingu.or.jp/about/history/" },
+        "citations": [
+          { "url": "https://katori-jingu.or.jp/about/history/", "excerpt": "特に『神宮』の御称号（明治以前には伊勢・香取・鹿島のみ）を以て奉祀されており、中世以降は下総国の一宮の社格制では官幣大社に列し" },
+          { "url": "https://katori-jingu.or.jp/about/treasure/", "excerpt": "現在の本殿は、元禄13年（1700年） 徳川幕府の手によって造営されたものです…（昭和52年重文指定）" },
+          { "url": "https://katori-jingu.or.jp/about/treasure/", "excerpt": "楼門は本殿同様元禄13年の幕府造営のものです…楼上の額は「東郷平八郎」の筆によるものです。（昭和58年重文指定）" },
+          { "url": "https://maruchiba.jp/spot/detail_10175.html", "excerpt": "香取神宮のシンボル的な建物は鮮やかな朱色の楼門。重要文化財に指定されており、楼上の額は「東郷平八郎」の筆です。" },
+          { "url": "https://katori-jingu.or.jp/guide/", "excerpt": "奥宮（おくのみや）香取の宮中、旧参道の中程に鎮座。経津主大神の荒御魂を祀ります。" },
+          { "url": "https://katori-jingu.or.jp/guide/", "excerpt": "当神宮は凸形、鹿島は凹形で、地上に一部を現し、深さ幾十尺と伝えられています。" }
+        ]
+      },
+      {
+        "name": "香取神宮前バス停のあたりで昼食",
+        "time": "12:39",
+        "stayDurationMin": 40,
+        "memo": "香取神宮から歩いておよそ9分、香取神宮前バス停のあたりに着きます。このあたりで昼食にしましょう。この後は、歩いておよそ8分の駐車場へ。車でおよそ23分の駐車場から、歩いておよそ2分で息栖神社へ向かいましょう。",
+        "legs": [{ "mode": "walk", "min": 9 }],
+        "point": {
+          "lat": 35.883525,
+          "lng": 140.524930,
+          "source": { "kind": "osm_node", "id": "9483056780", "note": "バス停「香取神宮前」。昼食の点はお店でない名前の点を使う(7章)。近くのnode9483056781(バス停「香取神宮」)・node11773272638(記念碑)とは別の地物" }
+        },
+        "photos": [],
+        "marks": ["lunch"],
+        "hours": { "note": "バス停のため区分なし", "sourceUrl": "https://katori-jingu.or.jp/access/" },
+        "citations": [
+          { "url": "https://katori-jingu.or.jp/access/", "excerpt": "JR佐原駅下車、タクシーで約10分。" }
+        ]
+      },
+      {
+        "name": "息栖神社",
+        "time": "13:52",
+        "stayDurationMin": 60,
+        "memo": "香取神宮前バス停のあたりから歩いておよそ8分の駐車場へ。車でおよそ23分走り、駐車場から歩いておよそ2分で息栖神社に着きます。鹿島神宮・香取神宮とともに「東国三社」と呼ばれ、2000年以上の歴史があるとされています。岐神(くなどのかみ)を主神とし、相殿に天鳥船神・住吉三神を祀ります。常陸利根川沿いの鳥居のそばには、「男瓶」「女瓶」と呼ばれる瓶を納めた忍潮井(おしおい)という2つの井戸があり、1000年以上にわたって清水が湧き続けてきたとされ、日本三霊泉の一つとされています。現在の神門は、弘化4年(1847)の建築と伝えられています。年末年始は、参拝の時間や交通の規制が変わることがあるので、公式の案内で確かめましょう。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、歩いておよそ2分の駐車場へ。車でおよそ19分の駐車場から、歩いておよそ3分で鹿島神宮へ向かいましょう。",
+        "legs": [
+          { "mode": "walk", "min": 8, "waypoint": { "lat": 35.885230, "lng": 140.527877, "note": "香取神宮の駐車場(way184949696)に戻る" } },
+          { "mode": "car", "min": 23 },
+          {
+            "mode": "walk",
+            "min": 2,
+            "basis": {
+              "kind": "official",
+              "sourceUrl": "https://www.kamisu-kanko.jp/kankou-page/ikisu.html",
+              "note": "公式の案内に『息栖神社脇に「息栖の森駐車場」が整備された』とあることから、神社のすぐそばと判断。OSMに駐車場の点がなく正確な分数は確認できず。人が確かめる注意"
+            }
+          }
+        ],
+        "point": {
+          "lat": 35.885816,
+          "lng": 140.625110,
+          "source": { "kind": "osm_node", "id": "3241897688", "note": "息栖神社(place_of_worship)" }
+        },
+        "photos": [
+          {
+            "commonsFile": "Ikisu-jinja haiden.JPG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikisu-jinja_haiden.JPG",
+            "author": "Saigen Jiro",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        ],
+        "marks": ["shrine"],
+        "hours": { "note": "社務所開設8:30-16:00、御朱印受付9:00-16:00、御祈祷受付9:00-15:30。休みの記載なし", "sourceUrl": "https://www.kamisu-kanko.jp/kankou-page/ikisu.html" },
+        "citations": [
+          { "url": "https://www.city.kamisu.ibaraki.jp/kanko_sports/culture/1002532/1002533.html", "excerpt": "2000年以上の歴史をもつ息栖神社(いきすじんじゃ)は、鹿島神宮・香取神宮とともに東国三社のひとつとして数えられた由緒ある神社です。" },
+          { "url": "https://www.city.kamisu.ibaraki.jp/kanko_sports/culture/1002532/1002533.html", "excerpt": "杜の手前、常陸利根川沿いには、清水の湧き出ている忍潮井(おしおい)があり、水中にある二つの鳥居が、神秘な雰囲気を醸し出しています。" },
+          { "url": "https://www.city.kamisu.ibaraki.jp/kanko_sports/culture/1002532/1002533.html", "excerpt": "神門は弘化四年(西暦1847年)の建築と伝えられる" },
+          { "url": "https://www.kamisu-kanko.jp/kankou-page/ikisu.html", "excerpt": "岐神（くなどのかみ）を主神とし、相殿に天鳥船神（あめのとりふねのかみ）、住吉三神を祀っています。" },
+          { "url": "https://www.kamisu-kanko.jp/kankou-page/ikisu.html", "excerpt": "この二つの瓶は「男瓶（おがめ）」と「女瓶（めがめ）」と呼ばれ、1000年以上もの間、清水を湧き出し続けてきたとされています。" },
+          { "url": "https://www.kamisu-kanko.jp/kankou-page/ikisu.html", "excerpt": "この忍潮井は、伊勢（三重）の明星井（あけぼのい）、山城（京都）の直井と並び、日本三霊泉の一つに数えられています。" }
+        ]
+      },
+      {
+        "name": "鹿島神宮",
+        "time": "15:16",
+        "stayDurationMin": 100,
+        "memo": "息栖神社から歩いておよそ2分の駐車場へ。車でおよそ19分走り、駐車場から歩いておよそ3分で鹿島神宮に着きます。神武天皇の御代の創建と伝えられ、古くから朝廷の崇敬を集めてきた神社です。現在の楼門は寛永11年(1634)に水戸徳川家初代・頼房によって奉納されたもので、高さ約13mの大きな楼門として知られ、国の重要文化財に指定されています。本殿・石の間・幣殿・拝殿は元和5年(1619)に徳川2代将軍・秀忠が寄進したもので、こちらも国の重要文化財です。本殿より奥の森の中には、徳川家康が関ヶ原の戦勝を謝して奉納したと伝わる奥宮や、地中深くまで埋まり地震を鎮めていると伝えられる要石、1日に40万リットル以上の湧水があるという御手洗池があります。境内の鹿園では、神の使いとされる鹿が飼われています。鹿に近づきすぎず、決められたもの以外は与えないようにしましょう。宝物館は、休館中のことがあるので、公式の案内で確かめましょう。年末年始は、参拝の時間や交通の規制が変わることがあるので、公式の案内で確かめましょう。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。見学を終えたら、車でおよそ32分の佐原駅へ戻り、車を返しましょう。",
+        "legs": [
+          { "mode": "walk", "min": 2 },
+          { "mode": "car", "min": 19, "waypoint": { "lat": 35.968568, "lng": 140.629244, "note": "鹿島神宮の駐車場(way1463061963)" } },
+          { "mode": "walk", "min": 3 }
+        ],
+        "point": {
+          "lat": 35.968771,
+          "lng": 140.631544,
+          "source": { "kind": "osm_node", "id": "2090595610", "note": "鹿島神宮(place_of_worship、enshrine:main=武甕槌大神)。楼門・拝殿のあたり。OSMに名前つきの門がないためこの点を使用" }
+        },
+        "photos": [
+          {
+            "commonsFile": "Kashima-jingu honden.JPG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kashima-jingu_honden.JPG",
+            "author": "Saigen Jiro",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        ],
+        "marks": ["shrine"],
+        "hours": { "note": "境内は365日24時間参拝可能。授与所・御祈祷受付8:30-16:30。宝物館は休館中のことがある。休みの記載なし", "sourceUrl": "https://kashimajingu.jp/info/よくあるご質問/" },
+        "citations": [
+          { "url": "https://kashimajingu.jp/about/御由緒・御祭神/", "excerpt": "鹿島神宮御創建の歴史は初代神武天皇の御代にさかのぼります。" },
+          { "url": "https://kashimajingu.jp/guidance/境内案内/", "excerpt": "高さ約13m、重要文化財に指定されています。」「寛永11年(1634)、水戸徳川初代藩主の頼房卿により奉納されました。" },
+          { "url": "https://kashimajingu.jp/guidance/境内案内/", "excerpt": "元和5年(1619)、徳川2代将軍の秀忠公が寄進したもので、重要文化財に指定されています。" },
+          { "url": "https://kashimajingu.jp/guidance/境内案内/", "excerpt": "慶長10年（1605）に徳川家康が関ヶ原戦勝の御礼に現在の本殿の位置に本宮として奉納したものを、その14年後に新たな社殿を建てるにあたりこの位置に遷してきたものです。" },
+          { "url": "https://kashimajingu.jp/guidance/境内案内/", "excerpt": "地中深くまで埋まる要石が、地震を起こす鯰の頭を抑えていると古くから伝えられています。" },
+          { "url": "https://kashimajingu.jp/guidance/境内案内/", "excerpt": "1日に40万リットル以上の湧水があり、水底が一面見渡せるほど澄みわたった池です。" },
+          { "url": "https://kashimajingu.jp/guidance/境内案内/", "excerpt": "現在でも鹿が神の使いとして大切にされています。" },
+          { "url": "https://kashimajingu.jp/info/よくあるご質問/", "excerpt": "鹿島神宮は境内と外部を区切る門や柵がありませんので365日、24時間参拝することが可能です。" },
+          { "url": "https://kashimajingu.jp/info/よくあるご質問/", "excerpt": "鹿島神宮宝物館（現在休館中）" }
+        ]
+      }
+    ]
+  ]
+}

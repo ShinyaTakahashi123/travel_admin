@@ -1,0 +1,554 @@
+{
+  "title": "諏訪大社の四社めぐりで初詣、高島城と万治の石仏、諏訪湖の足湯をめぐる日帰りプラン",
+  "description": "JR茅野駅でレンタカーを借りて、諏訪湖をかこむ諏訪大社の四つのお宮、上社の前宮と本宮、下社の秋宮と春宮をめぐる日帰りの旅です。途中で「諏訪の浮城」と呼ばれた高島城に立ち寄り、春宮の近くの万治の石仏を訪ねて、最後は諏訪湖のほとりの足湯でひと休みします。初詣の旅にも向いています。年末年始は、参拝の時間や交通の規制が変わることがあるので、公式の案内で確かめましょう。冬は道が凍ることがあるので、冬用のタイヤの車で出かけましょう。",
+  "nights": 0,
+  "seasons": [
+    "winter"
+  ],
+  "tagNames": [
+    "定番観光"
+  ],
+  "purposeNames": [
+    "神社",
+    "城・史跡"
+  ],
+  "prefectureName": "長野県",
+  "areaNames": [],
+  "cover": {
+    "commonsFile": "160603 Takashima Castle Suwa Nagano pref Japan01n.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:160603_Takashima_Castle_Suwa_Nagano_pref_Japan01n.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "citations": [
+    {
+      "url": "https://suwataisha.or.jp/about/",
+      "excerpt": "上社前宮と本宮、下社春宮と秋宮の四社からなる神社です。"
+    },
+    {
+      "url": "https://www.suwakanko.jp/spot_takashima/",
+      "excerpt": "「諏訪の浮城」としての風光明媚な様子を偲ぶことができます。"
+    },
+    {
+      "url": "https://suwataisha.or.jp/visiting/",
+      "excerpt": "諏訪大社の各宮社は閉門などはしないためご自由に参拝が可能です。"
+    }
+  ],
+  "days": [
+    [
+      {
+        "name": "諏訪大社 上社前宮",
+        "time": "09:28",
+        "stayDurationMin": 50,
+        "memo": "旅の入口はJR茅野駅です。9時ごろに着いたら、駅の近くでレンタカーを借りて（手続きに15分ほど）、車でおよそ10分、上社前宮の前の駐車場へ。車を止めて歩いておよそ3分で、前宮に着きます（あわせておよそ13分）。冬の諏訪は、道が凍ったり雪が積もったりすることがあります。冬用のタイヤの車を選び、道の様子に気をつけて走りましょう。年末年始は、参拝の時間や交通の規制が変わることがあるので、公式の案内で確かめましょう。諏訪大社は、諏訪湖をかこむように、上社の前宮と本宮、下社の春宮と秋宮の四つのお宮からなる神社です。前宮は、御祭神が最初に住まいを構えた地と伝えられ、諏訪信仰の始まりの地ともいわれています。今の本殿は、昭和7年（1932）に伊勢の神宮の古材を使って建てられました。本殿の脇を流れる「水眼（すいが）」の清流は、御神水として大切にされています。お宮の四隅には「御柱（おんばしら）」と呼ばれる樅の大木が建ち、寅と申の年ごとに行われる御柱祭で建てられます。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、駐車場まで歩いておよそ3分、車でおよそ8分で本宮の駐車場へ。そこから歩いておよそ2分の上社本宮へ向かいましょう（あわせておよそ13分）。",
+        "legs": [],
+        "point": {
+          "lat": 35.991135,
+          "lng": 138.133366,
+          "source": {
+            "kind": "osm_node",
+            "id": "2463905129",
+            "note": "amenity=place_of_worship「諏訪大社上社前宮」（神社そのものの点。内容確認2・法務2 11/17 使ってよい）"
+          }
+        },
+        "photos": [],
+        "marks": [
+          "shrine",
+          "rental_pickup"
+        ],
+        "hours": {
+          "note": "各宮社は閉門しないため自由に参拝できる。前宮の授与所 9時〜16時半",
+          "sourceUrl": "https://suwataisha.or.jp/visiting/"
+        },
+        "citations": [
+          {
+            "url": "https://suwataisha.or.jp/visiting/",
+            "excerpt": "諏訪大社の各宮社は閉門などはしないためご自由に参拝が可能です。／諏訪大社 上社前宮 授与所 9時〜16時半"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/",
+            "excerpt": "諏訪大社（すわたいしゃ）は、長野県の諏訪湖を囲むように、 上社前宮と本宮、下社春宮と秋宮の四社からなる神社です。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/kamishamaemiya/",
+            "excerpt": "一説には御祭神が最初に居を構えられた諏訪信仰発祥の地とも伝えられています。／現在の御殿は昭和七年に伊勢の神宮の古材を以って建てられたものです。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/visiting/first/",
+            "excerpt": "前宮を参拝する人が必ず目にするのが、御柱の脇を流れる「水眼の清流」。…山中より湧出する清流は神域を流れる御手洗川となり、御神水として大切にされています。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/events/onbashira/",
+            "excerpt": "正式には「式年造営御柱大祭」といい、七年目毎の寅年と申年に執り行われる当社最大の祭儀です。御柱（おんばしら）と呼ばれる樅の大木を四つの宮社の境内四隅に曳き建て"
+          },
+          {
+            "url": "https://www.ekiren.co.jp/office/area/koshinetsu",
+            "excerpt": "茅野駅 01/01-12/31 08:00-19:00 茅野駅西口広場（新宿寄り）（駅でレンタカーを借りられる出典。店名は本文に書かない）"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "茅野駅（OSM node5982506134）→前宮の駐車場 way972161358 2.53km 266.3秒（4.44分）→ ceil+5＝10分。駐車場→前宮 routed-foot 167m 2.27分→3分"
+          }
+        ]
+      },
+      {
+        "name": "諏訪大社 上社本宮",
+        "time": "10:31",
+        "stayDurationMin": 60,
+        "memo": "前宮から、駐車場まで歩いておよそ3分、車でおよそ8分で本宮の駐車場へ。歩いておよそ2分で、上社本宮に着きます（あわせておよそ13分）。本宮は守屋山のふもとの森に囲まれたお宮で、本殿を持たず、山をご神体として拝む形を今に伝えています。境内には、長さ約70mの長い廊下「布橋」がのびています。明治維新までは、上社の大祝（おおほうり）だけが通ったとされています。四脚門は、慶長13年（1608）に徳川家康が家臣に命じて造らせ、寄進したものと伝えられます。今の幣拝殿は、天保2年から9年（1831〜1838）をかけて、2代目立川和四郎富昌らが建てたもので、立川流を代表する建物として知られています。北参道の大鳥居をくぐった先の手水舎では、温泉の手水で手を清められます。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、駐車場まで歩いておよそ2分、車でおよそ13分で高島城の駐車場へ。そこから歩いておよそ3分の高島城へ向かいましょう（あわせておよそ18分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 3,
+            "waypoint": {
+              "lat": 35.992314,
+              "lng": 138.133742,
+              "note": "上社前宮の前の駐車場 OSM way972161358（amenity=parking）の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "car",
+            "min": 8,
+            "waypoint": {
+              "lat": 35.997649,
+              "lng": 138.120629,
+              "note": "上社本宮の駐車場 OSM way182516538「諏訪大社」amenity=parking の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "walk",
+            "min": 2
+          }
+        ],
+        "point": {
+          "lat": 35.998161,
+          "lng": 138.119472,
+          "source": {
+            "kind": "osm_way",
+            "id": "245624493",
+            "note": "amenity=place_of_worship「諏訪大社上社本宮」の Nominatim の中心（内容確認2・法務2 11/17 使ってよい）"
+          }
+        },
+        "photos": [],
+        "marks": [
+          "shrine"
+        ],
+        "hours": {
+          "note": "各宮社は閉門しないため自由に参拝できる。本宮の授与所 8時半〜17時、宝物殿 9時〜16時",
+          "sourceUrl": "https://suwataisha.or.jp/visiting/"
+        },
+        "citations": [
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/kamishahonmiya/",
+            "excerpt": "守屋山の山麓で…社叢に抱かれるが如くに鎮座しております。／本殿を欠く等社殿の配置にも独特の形を備えています。…神体山を拝するという大きな特徴を持ち"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/kamishahonmiya/",
+            "excerpt": "本宮最古の建物は四脚門で、慶長十三年（1608）に徳川家康が家臣大久保石見守長安に命じ、国家の安泰を祈願して造営寄進したもので、別名を勅使門とも言います。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/kamishahonmiya/",
+            "excerpt": "長廊は約70m、三十八間あり、明治維新までは上社の大祝のみ通った所で、その時に布を敷いたことから布橋の名称がついています。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/kamishahonmiya/",
+            "excerpt": "現在の建物は江戸時代の末期天保2年から9年（1838年）まで8年の歳月を要して、2代目立川和四郎富昌が…建立したもので、立川流の代表的建築物として知られています。"
+          },
+          {
+            "url": "https://www.suwa-tourism.jp/feature/suwa-taisha/",
+            "excerpt": "大鳥居をくぐると、左手に手水舎があります。湯気が出ているのにお気づきですか？ なんとここの手水は温泉なのです。"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "前宮→駐車場 routed-foot 167m→3分。前宮の駐車場→本宮の駐車場 way182516538 1.52km 159.5秒（2.66分）→ ceil+5＝8分。駐車場→本宮 routed-foot 123m 1.63分→2分"
+          }
+        ]
+      },
+      {
+        "name": "高島城",
+        "time": "11:49",
+        "stayDurationMin": 45,
+        "memo": "本宮から、駐車場まで歩いておよそ2分、車でおよそ13分で高島城の駐車場へ。歩いておよそ3分で、高島城に着きます（あわせておよそ18分）。高島城は慶長3年（1598）に築かれた城で、今の天守閣は昭和45年（1970）に、有志の寄付で鉄筋コンクリート造で復興されたものです。天守閣は歴史資料館になっていて、最上階からは、かつて城の堀の役目を果たした諏訪湖や、天気がよければ遠くに富士山が見られます。館の中には幕末の高島城を再現した模型もあり、「諏訪の浮城」と呼ばれた城のかつての様子をしのべます。天守閣の見学の時間と、年末などの休館日は、公式の案内で確かめましょう。この後は、駐車場まで歩いておよそ3分、車でおよそ13分で下諏訪の町営四ツ角駐車場へ。そこから歩いておよそ2分、秋宮の門前のあたりへ向かいましょう（あわせておよそ18分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 2,
+            "waypoint": {
+              "lat": 35.997649,
+              "lng": 138.120629,
+              "note": "上社本宮の駐車場 OSM way182516538「諏訪大社」amenity=parking の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "car",
+            "min": 13,
+            "waypoint": {
+              "lat": 36.039659,
+              "lng": 138.111679,
+              "note": "高島城の駐車場 OSM way361856684（amenity=parking、fee=no）の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "walk",
+            "min": 3
+          }
+        ],
+        "point": {
+          "lat": 36.039787,
+          "lng": 138.112009,
+          "source": {
+            "kind": "osm_way",
+            "id": "233643278",
+            "note": "historic=castle「高島城」の Nominatim の中心（城そのものの地物。法務2・内容確認2 11/17）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "160603 Takashima Castle Suwa Nagano pref Japan01n.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:160603_Takashima_Castle_Suwa_Nagano_pref_Japan01n.jpg",
+            "author": "663highland",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+          }
+        ],
+        "marks": [],
+        "hours": {
+          "note": "天守閣資料館 4月〜9月 9:00〜17:30、10月〜3月 9:00〜16:30。休館 12/26〜12/31・11月第2木曜日・館内清掃休館日（本文には日付を書かず、公式で確かめる形にする）",
+          "sourceUrl": "https://www.suwakanko.jp/spot_takashima/"
+        },
+        "citations": [
+          {
+            "url": "https://www.suwakanko.jp/spot_takashima/",
+            "excerpt": "慶長3年(1598)の築城以来の長い歴史を有し、諏訪地域のシンボルとして存在し続けてきた高島城、そして費用全 額を有志からの寄付金で集め、昭和45年に鉄筋コンクリート造で復興された天守閣(歴史資料館として一般公開 中)"
+          },
+          {
+            "url": "https://www.suwakanko.jp/spot_takashima/",
+            "excerpt": "最上階となる3階からはかつての城の堀の役目を果たした諏訪湖や、天候がよければ遥かに富士山の美しい姿を見ることができます。また、幕末の高島城を再現した模型なども展示し、「諏訪の浮城」としての風光明媚な様子を偲ぶことができます。"
+          },
+          {
+            "url": "https://www.suwakanko.jp/spot_takashima/",
+            "excerpt": "【休 館 日】12/26~12/31及び11月第2木曜日、館内清掃休館日あり"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "本宮→駐車場 routed-foot 123m→2分。本宮の駐車場→高島城の駐車場 way361856684 5.74km 447秒（7.45分）→ ceil+5＝13分。駐車場→高島城 routed-foot 187m 2.52分→3分"
+          }
+        ]
+      },
+      {
+        "name": "秋宮の門前のあたりで昼食",
+        "time": "12:52",
+        "stayDurationMin": 40,
+        "memo": "高島城から、駐車場まで歩いておよそ3分、車でおよそ13分で下諏訪の町営四ツ角駐車場に車を止め、歩いておよそ2分（あわせておよそ18分）、下社秋宮の門前のあたりで昼食にしましょう。秋宮へ向かう参道のあたりには、手打ちそばなど、食事のできる店があります。この後は、歩いておよそ7分、下社秋宮へ向かいましょう。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 3,
+            "waypoint": {
+              "lat": 36.039659,
+              "lng": 138.111679,
+              "note": "高島城の駐車場 OSM way361856684（amenity=parking、fee=no）の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "car",
+            "min": 13,
+            "waypoint": {
+              "lat": 36.075446,
+              "lng": 138.086941,
+              "note": "町営四ツ角駐車場 OSM way241065827 の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "walk",
+            "min": 2
+          }
+        ],
+        "point": {
+          "lat": 36.074452,
+          "lng": 138.08699,
+          "source": {
+            "kind": "osm_way",
+            "id": "242678165",
+            "note": "「門前ひろば」highway=pedestrian の Nominatim の中心（名前つきの広場、通りの線の扱い）。バス停「今昔館前」node6440269544 からは routed-foot で秋宮まで 890m の回り道になるため、こちらを使用（内容確認2・法務2 11/17 OK）"
+          }
+        },
+        "photos": [],
+        "marks": [
+          "lunch"
+        ],
+        "hours": {
+          "note": "昼食のあたり",
+          "sourceUrl": "https://www.suwa-tourism.jp/feature/suwa-taisha/"
+        },
+        "citations": [
+          {
+            "url": "https://www.suwa-tourism.jp/feature/suwa-taisha/",
+            "excerpt": "諏訪湖を半周、30分ほどのドライブで諏訪大社秋宮に到着です。お参りの前に腹ごしらえをすることにしました。…この日は参道沿いの手打ちそばのお店…にお邪魔しました。（昼食のあたりに食事の場所がある出典。店名は本文に書かない）"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "高島城→駐車場 routed-foot 187m→3分。高島城の駐車場→町営四ツ角駐車場 way241065827 5.72km 420.9秒（7.01分）→ ceil+5＝13分。四ツ角駐車場→門前ひろば routed-foot 144m 1.95分→2分"
+          }
+        ]
+      },
+      {
+        "name": "諏訪大社 下社秋宮",
+        "time": "13:39",
+        "stayDurationMin": 50,
+        "memo": "門前のあたりから歩いておよそ7分で、下社秋宮に着きます。秋宮は、旧中山道と甲州道中が分かれる交通の要所にあるお宮です。下社の秋宮と春宮は、宝殿の奥の御神木をご神体としてまつり、秋宮ではイチイの木がご神体です。鳥居の正面に立つ大きな杉は「寝入りの杉」と呼ばれる御神木の一つで、樹齢は八百年ともいわれます。神楽殿は、天保6年（1835）に2代目立川和四郎富昌によって完成した建物で、両脇には高さ1m70cmの青銅の狛犬が置かれています。奥の幣拝殿は、安永10年（1781）に初代立川和四郎富棟の棟梁で落成しました。境内の手水からは、温泉の御神湯が流れています。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、町営四ツ角駐車場まで歩いておよそ9分、車でおよそ8分で春宮の駐車場へ。そこから歩いておよそ3分の下社春宮へ向かいましょう（あわせておよそ20分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 7
+          }
+        ],
+        "point": {
+          "lat": 36.07551,
+          "lng": 138.091378,
+          "source": {
+            "kind": "osm_node",
+            "id": "2463908011",
+            "note": "amenity=place_of_worship「諏訪大社 下社秋宮」（内容確認2・法務2 11/17 使ってよい）"
+          }
+        },
+        "photos": [],
+        "marks": [
+          "shrine"
+        ],
+        "hours": {
+          "note": "各宮社は閉門しないため自由に参拝できる。秋宮の授与所 8時半〜17時",
+          "sourceUrl": "https://suwataisha.or.jp/visiting/"
+        },
+        "citations": [
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaakimiya/",
+            "excerpt": "旧中山道と甲州道中（現在の甲州街道）の分岐点という交通の要所に鎮座し、境内の手水からは御神湯が流れています。樹齢八百年ともいわれる「ネイリの杉」は下社秋宮の御神木の一柱です。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaakimiya/",
+            "excerpt": "1781年（安永10年）春に初代立川和四郎富棟の棟梁で落成しました。／上社本宮と同じ2代目立川和四郎富昌により、1835年（天保6年）に完成したもので"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaakimiya/",
+            "excerpt": "下社の春秋両社は、二つの宝殿の奥の御神木をご神体としてお祀りし、秋宮はイチイの木、春宮は杉の木です。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaakimiya/",
+            "excerpt": "鳥居から正面に見える大きな杉の木は、枝が垂れ下っていて眠っているように見えるので「寝入りの杉」とか…呼ばれています。／狛犬を両脇に従えた三方切妻造りの大きな建物は神楽殿で"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaakimiya/",
+            "excerpt": "かつては青銅製では日本一と言われ、高さが1m70cmあります。"
+          },
+          {
+            "url": "https://routing.openstreetmap.de/routed-foot/",
+            "excerpt": "門前ひろば→秋宮 511m 6.82分→7分"
+          }
+        ]
+      },
+      {
+        "name": "諏訪大社 下社春宮",
+        "time": "14:49",
+        "stayDurationMin": 40,
+        "memo": "秋宮から、町営四ツ角駐車場まで歩いておよそ9分、車でおよそ8分で春宮の駐車場へ。歩いておよそ3分で、下社春宮に着きます（あわせておよそ20分）。春宮の手前、御手洗川にかかる下馬橋は、室町時代の建立と伝えられ、下社でいちばん古い建物といわれています。入口の御影石の大鳥居は、万治2年（1659）の建立と推定され、高さは8.2mあります。鳥居をくぐった参道の右手には、地上10mほどで二股に分かれ、根元は一つの「結びの杉」がそびえ、春宮の御神木とされています。春宮と秋宮の社殿は、同じ絵図面をもとに建てられたと伝えられ、大きさは違いますが、つくりは同じで、彫刻の技を競い合っています。境内の脇を流れる砥川の中には浮島があり、どんな大水でも流されないとして、下社の七不思議の一つに数えられています。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、浮島社の先の橋を渡り、歩いておよそ5分で万治の石仏へ向かいましょう。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 9,
+            "waypoint": {
+              "lat": 36.075446,
+              "lng": 138.086941,
+              "note": "町営四ツ角駐車場 OSM way241065827 の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "car",
+            "min": 8,
+            "waypoint": {
+              "lat": 36.080679,
+              "lng": 138.082411,
+              "note": "下社春宮の駐車場 OSM way973218941「諏訪大社駐車場」の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "walk",
+            "min": 3
+          }
+        ],
+        "point": {
+          "lat": 36.082176,
+          "lng": 138.082116,
+          "source": {
+            "kind": "osm_node",
+            "id": "1389203060",
+            "note": "amenity=place_of_worship「諏訪大社下社春宮」（内容確認2・法務2 11/17 使ってよい）"
+          }
+        },
+        "photos": [],
+        "marks": [
+          "shrine"
+        ],
+        "hours": {
+          "note": "各宮社は閉門しないため自由に参拝できる。春宮の授与所 8時半〜16時半",
+          "sourceUrl": "https://suwataisha.or.jp/visiting/"
+        },
+        "citations": [
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaharumiya/",
+            "excerpt": "途中の御手洗川に架る下馬橋は室町時代…／室町時代の建立と言われますが…元文年間（1730年代）に修築したものですが、下社では最も古い建物です。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaharumiya/",
+            "excerpt": "入口の御影石の大鳥居は石工の名も伝わっていませんが、1659年（万治2年）の建立と推定され、高さは8.2mあります。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaharumiya/",
+            "excerpt": "地上10メートル付近で二股に分かれていますが、根元は一緒になっていることから「結びの杉」といわれ、諏訪大社春宮の御神木とされています。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaharumiya/",
+            "excerpt": "境内の脇を流れる清流砥川の川中にある島で、どんなに大水が出ても島は流されず下社の七不思議の一つになっています。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/about/miyamori/shimoshaharumiya/",
+            "excerpt": "春宮と秋宮の社殿の建替が諏訪藩に依って計画された時に同じ絵図面が与えられたと見え、大きさこそ違いますがその構造は全く同じで、春秋両社の建築は彫刻に於て技が競われております。"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "秋宮→町営四ツ角駐車場 routed-foot 653m 8.78分→9分。四ツ角駐車場→春宮の駐車場 way973218941 0.89km 128.6秒（2.14分）→ ceil+5＝8分。駐車場→春宮 routed-foot 205m 2.73分→3分"
+          }
+        ]
+      },
+      {
+        "name": "万治の石仏",
+        "time": "15:34",
+        "stayDurationMin": 20,
+        "memo": "春宮から歩いておよそ5分、砥川にかかる浮島橋を渡り、川沿いに進んだ先の田んぼの中に、万治の石仏があります。高さ2.6mの安山岩の自然石の胴体に、小さな頭がのった姿をしています。言い伝えでは、春宮の大鳥居を造るため、石工がこの石にノミを入れたところ血が流れ出たため、鳥居に使うのをやめ、阿弥陀様を刻んでまつったとされます。万治3年（1660）の銘があることから、万治の石仏と呼ばれています。石仏のまわりは舗装されていないため、雨や雪の後は足元に気をつけましょう。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、春宮の駐車場まで歩いておよそ6分、車でおよそ13分で湖畔公園の駐車場へ。そこから歩いておよそ2分の足湯へ向かいましょう（あわせておよそ21分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 5
+          }
+        ],
+        "point": {
+          "lat": 36.082924,
+          "lng": 138.081947,
+          "source": {
+            "kind": "osm_node",
+            "id": "1389203061",
+            "note": "amenity=place_of_worship「万治の石仏」（OSM の名前つきの place_of_worship の点。内容確認2・法務2 11/17 使ってよい）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Manji-no-sekibutsu01n4592.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manji-no-sekibutsu01n4592.jpg",
+            "author": "663highland",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+          }
+        ],
+        "marks": [
+          "worship"
+        ],
+        "hours": {
+          "note": "屋外の石仏。時間の定めの記載なし",
+          "sourceUrl": "https://shimosuwaonsen.jp/feature/1026/"
+        },
+        "citations": [
+          {
+            "url": "https://shimosuwaonsen.jp/feature/1026/",
+            "excerpt": "春宮の境内から朱塗りの浮島橋をわたり、歩くこと３分。稲穂のさざめく田んぼに囲まれ、どんっと鎮座しているのが万治の石仏です。巨大な自然石の胴体に対してアンバランスな頭がちょこんと乗るユーモラスな風貌"
+          },
+          {
+            "url": "https://shimosuwaonsen.jp/feature/1026/",
+            "excerpt": "石工がこの地にあった大きな石を使おうとノミを打ち入れたところ、血が流れ出た。驚き恐れた石工は大鳥居の造作を止め、あらためてこの不思議な石に阿弥陀様を刻み…建立した願主が、万治3年（西暦1660年）と刻まれていることから、万治の石仏と称されることになりました。"
+          },
+          {
+            "url": "https://shimosuwaonsen.jp/feature/1026/",
+            "excerpt": "素材：自然石（安山岩） 高さ：260cm／石仏のまわりは舗装されていませんので雨天時、降雨の後は足元が悪いことがあります。ご注意ください。"
+          },
+          {
+            "url": "https://suwataisha.or.jp/tourism/",
+            "excerpt": "春宮の境内から浮島橋を越えて、砥川沿いに少し進んだ先に鎮座する万治の石仏"
+          },
+          {
+            "url": "https://routing.openstreetmap.de/routed-foot/",
+            "excerpt": "春宮→万治の石仏 338m 4.54分→5分（下諏訪観光協会の案内「徒歩約5分」と同じ）"
+          }
+        ]
+      },
+      {
+        "name": "湖畔公園の足湯（諏訪湖）",
+        "time": "16:15",
+        "stayDurationMin": 30,
+        "memo": "万治の石仏から、春宮の駐車場まで歩いておよそ6分、車でおよそ13分で湖畔公園の駐車場へ。歩いておよそ2分で、諏訪湖のほとりの足湯に着きます（あわせておよそ21分）。上諏訪温泉の「七ツ釜源泉」を引いた天然温泉の足湯で、諏訪湖や、その向こうの山なみを眺めながら、ひと休みできます。足湯では、ほかの人が写らないように写真を撮り、長湯をせず、水分をとりながら過ごしましょう。開いている時間や、イベントなどで閉まる日は、公式の案内で確かめましょう。この後は、駐車場まで歩いておよそ2分、車でおよそ18分で茅野駅へ戻り、車を返しましょう（あわせておよそ20分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 6,
+            "waypoint": {
+              "lat": 36.080679,
+              "lng": 138.082411,
+              "note": "下社春宮の駐車場 OSM way973218941「諏訪大社駐車場」の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "car",
+            "min": 13,
+            "waypoint": {
+              "lat": 36.051799,
+              "lng": 138.112693,
+              "note": "湖畔公園の駐車場 OSM way1014596590（amenity=parking、fee=no）の Nominatim の中心"
+            }
+          },
+          {
+            "mode": "walk",
+            "min": 2
+          }
+        ],
+        "point": {
+          "lat": 36.052918,
+          "lng": 138.112418,
+          "source": {
+            "kind": "osm_node",
+            "id": "4326696563",
+            "note": "amenity=public_bath「足湯湖畔公園 足湯」（名前つきの足湯の点。内容確認2・法務2 11/17 使ってよい）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Lake Suwako and Lakeside Park in Suwa, Nagano 9.JPG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Suwako_and_Lakeside_Park_in_Suwa%2C_Nagano_9.JPG",
+            "author": "そらみみ (Soramimi)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        ],
+        "marks": [
+          "rental_return"
+        ],
+        "hours": {
+          "note": "4月〜11月 9:00〜18:30、12月〜3月 9:00〜17:30。年中無休（花火大会・大型イベント・メンテナンスの時は閉場）",
+          "sourceUrl": "https://www.suwakanko.jp/attraction/%e6%b9%96%e7%95%94%e5%85%ac%e5%9c%92%e3%80%80%e8%b6%b3%e6%b9%af/"
+        },
+        "citations": [
+          {
+            "url": "https://www.suwakanko.jp/attraction/%e6%b9%96%e7%95%94%e5%85%ac%e5%9c%92%e3%80%80%e8%b6%b3%e6%b9%af/",
+            "excerpt": "時間 （4月～11月）9：00～18：30 （12月～3月）9：00～17：30 定休 年中無休　ただし、花火大会開催時、大型イベント、メンテナンス時は閉場"
+          },
+          {
+            "url": "https://www.suwakanko.jp/attraction/%e6%b9%96%e7%95%94%e5%85%ac%e5%9c%92%e3%80%80%e8%b6%b3%e6%b9%af/",
+            "excerpt": "諏訪湖を眺めながらの天然温泉諏訪湖畔にある…地元でも人気のスポット。上諏訪温泉「七ツ釜源泉」を引いている天然温泉の足湯です。諏訪湖や日本アルプスを眺め"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "万治の石仏→春宮の駐車場 routed-foot 423m 5.64分→6分。春宮の駐車場→湖畔公園の駐車場 way1014596590 5.49km 427.8秒（7.13分）→ ceil+5＝13分。駐車場→足湯 routed-foot 129m 1.72分→2分。湖畔公園の駐車場→茅野駅 10.11km 737.2秒（12.29分）→ ceil+5＝18分（帰りは歩き2分とあわせて約20分）"
+          }
+        ]
+      }
+    ]
+  ]
+}

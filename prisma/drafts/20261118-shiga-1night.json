@@ -1,0 +1,569 @@
+{
+  "title": "太郎坊宮と近江日野、信楽焼の里に泊まり、安土城ゆかりの館と長命寺をめぐる1泊2日",
+  "description": "JR近江八幡駅でレンタカーを借りて、滋賀の南と東をめぐる1泊2日の旅です。1日目は、赤神山の石段をのぼる太郎坊宮から、近江日野商人のふるさと日野の町を歩き、焼き物の里・信楽に泊まります。2日目は、屋外に作品が並ぶ陶芸の森を歩いてから安土へ。安土城のひな形や原寸大の天主の復元、考古博物館で信長の城をたどり、最後は琵琶湖を見渡す長命寺にお参りします。冬は道が凍ることがあるので、冬用のタイヤの車で出かけましょう。年末年始は休みになる所があるので、公式の案内で確かめましょう。",
+  "nights": 1,
+  "seasons": [
+    "winter",
+    "spring"
+  ],
+  "tagNames": [
+    "定番観光",
+    "冬の旅"
+  ],
+  "purposeNames": [
+    "神社",
+    "城・史跡",
+    "美術館・博物館"
+  ],
+  "prefectureName": "滋賀県",
+  "areaNames": [],
+  "cover": {
+    "commonsFile": "Nobunaga no yakata.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nobunaga_no_yakata.JPG",
+    "author": "うぃき野郎",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "citations": [
+    {
+      "url": "https://tarobo.or.jp/visit",
+      "excerpt": "太郎坊宮は標高350mの赤神山に鎮座しています。"
+    },
+    {
+      "url": "https://www.city.koka.lg.jp/shigarakiyaki/",
+      "excerpt": "信楽は日本六古窯（にほんろっこよう）の一つに数えられています。"
+    },
+    {
+      "url": "https://www.omi8.com/spot/detail_1122.html",
+      "excerpt": "琵琶湖を一望できる高台にある寺院。"
+    }
+  ],
+  "days": [
+    [
+      {
+        "name": "太郎坊宮（阿賀神社）",
+        "time": "11:04",
+        "stayDurationMin": 60,
+        "memo": "旅の入口はJR近江八幡駅です。10時半ごろに着いたら、駅の近くでレンタカーを借りて（手続きに15分ほど）、車でおよそ19分、太郎坊宮の山上第一駐車場へ向かいましょう。太郎坊宮は、標高350mの赤神山にまつられた神社で、正式の名前を阿賀神社といいます。「太郎坊」は、この神社を守る天狗の名前と伝わります。「勝利と幸福を授ける神」として、各地から信仰を集めています。山上第一駐車場から本殿までは、石段をおよそ260段のぼります。本殿への参道は石段だけなので、雨や雪の後は特に、足もとに気をつけてゆっくりのぼりましょう。本殿の前には「夫婦岩」と呼ばれる二つの大きな岩がそびえ、神様が大岩を二つに割り開いて通り抜けた場所とされています。令和元年（2019）には、主な社殿が国の登録有形文化財になりました。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、駐車場から車でおよそ26分、日野の近江日野商人館の駐車場へ。車を止めて、歩いておよそ5分の大窪の交差点のあたりへ向かいましょう（あわせておよそ31分）。",
+        "legs": [],
+        "point": {
+          "lat": 35.11819,
+          "lng": 136.182439,
+          "source": {
+            "kind": "osm_way",
+            "id": "483157489",
+            "note": "amenity=place_of_worship「太郎坊宮 (阿賀神社)」の Nominatim の中心（神社そのものの地物）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Taroubougu 1.JPG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taroubougu_1.JPG",
+            "author": "Junichi",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        ],
+        "marks": [
+          "shrine",
+          "rental_pickup"
+        ],
+        "hours": {
+          "note": "閉門の時間はない（夜間も参拝できる）。社務の受付の時間は公式で確かめる",
+          "sourceUrl": "https://tarobo.or.jp/visit"
+        },
+        "citations": [
+          {
+            "url": "https://tarobo.or.jp/visit",
+            "excerpt": "太郎坊宮は標高350mの赤神山に鎮座しています。山麓から本殿までは740段余りですが、山上第一駐車場まで自動車（大型バス含む）で登ることができます。／山上第一駐車場から本殿までは約260段です。／本殿へ至る参道は、階段のみです。／閉門時間は設けておりませんので、夜間も参拝できます。"
+          },
+          {
+            "url": "https://tarobo.or.jp/about",
+            "excerpt": "「勝利と幸福を授ける神」として全国から信仰を集めています。／太郎坊宮は、正式名称を阿賀神社（あがじんじゃ）といいます。この「太郎坊」とは、阿賀神社を守護する天狗の名前であると伝わります。"
+          },
+          {
+            "url": "https://tarobo.or.jp/grounds",
+            "excerpt": "令和元年には、主要社殿群が国の登録有形文化財となりました。／夫婦岩 本殿前にそびえる二つの巨岩。御座所を求めた大神が大岩を二つに割り開き、通り抜けられた聖跡。"
+          },
+          {
+            "url": "https://rent.toyota.co.jp/shop/detail.aspx?rCode=65101&eCode=065",
+            "excerpt": "JR近江八幡駅南口を大津方面徒歩400m／8:00～20:00(1/4～12/30)（駅の近くでレンタカーを借りられる出典。店名は本文に書かない）"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "近江八幡駅 way304353739（35.122802,136.102797）→太郎坊宮 10.62km 790秒（13.17分）→ ceil+5＝19分"
+          }
+        ]
+      },
+      {
+        "name": "大窪の交差点のあたりで昼食",
+        "time": "12:35",
+        "stayDurationMin": 40,
+        "memo": "太郎坊宮から車でおよそ26分、近江日野商人館の駐車場に車を止め、歩いておよそ5分（あわせておよそ31分）、日野の町なかの大窪の交差点のあたりで昼食にしましょう。この後は、歩いておよそ5分、近江日野商人館へ向かいましょう。",
+        "legs": [
+          {
+            "mode": "car",
+            "min": 26
+          },
+          {
+            "mode": "walk",
+            "min": 5
+          }
+        ],
+        "point": {
+          "lat": 35.013247,
+          "lng": 136.247126,
+          "source": {
+            "kind": "osm_node",
+            "id": "1352645415",
+            "note": "highway=traffic_signals「大窪」（名前のある交差点の点。商人館の公式のアクセスに出てくる交差点。企画運営 11/18 OK）"
+          }
+        },
+        "photos": [],
+        "marks": [
+          "lunch"
+        ],
+        "hours": {
+          "note": "昼食のあたり",
+          "sourceUrl": "https://hinosyouninkan.jp/sample-page/"
+        },
+        "citations": [
+          {
+            "url": "https://hinosyouninkan.jp/sample-page/",
+            "excerpt": "国道477号「河原」交差点を目指して来てください。 その交差点を南下して、「大窪」交差点を左折（東へ進む）し、次のT字路を右折（南へ進む）してください。 その道を200mほど進んだ左側に駐車場がございます／近江日野商人館まで150mほどございます。"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "太郎坊宮→近江日野商人館 way638517809 19.19km 1209秒（20.15分）→ ceil+5＝26分（商人館の駐車場は館から約150m）。商人館→大窪 node1352645415 routed-foot 336m 4.48分→5分"
+          }
+        ]
+      },
+      {
+        "name": "近江日野商人館",
+        "time": "13:20",
+        "stayDurationMin": 50,
+        "memo": "大窪の交差点のあたりから歩いておよそ5分で、近江日野商人館に着きます。近江日野商人は、今から約400年前の江戸時代の初めに商いを始めた商人で、今も関東を中心に多くの店が続いています。館の建物は、日野商人の山中兵右衛門家の本宅で、町への寄贈を受けて昭和56年（1981）に開館しました。建物は昭和11年から14年（1936〜1939）に、失業対策の「お助け普請」として建てられたもので、国の登録有形文化財です。書院造りの奥座敷は、10畳の座敷と10畳の仏間からなります。例年2月から3月ごろには、日野に伝わるひな人形の展示が開かれます。休館の曜日と年末年始の休みは、公式の案内で確かめましょう。この後は、日野の町なかを歩いておよそ23分、馬見岡綿向神社へ向かいましょう。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 5
+          }
+        ],
+        "point": {
+          "lat": 35.011531,
+          "lng": 136.247709,
+          "source": {
+            "kind": "osm_way",
+            "id": "638517809",
+            "note": "tourism=museum「近江日野商人館」の Nominatim の中心"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Omi Hino Shonin-kan ac (1).jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Omi_Hino_Shonin-kan_ac_(1).jpg",
+            "author": "Asturio Cantabrio",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        ],
+        "marks": [],
+        "hours": {
+          "note": "9:00〜16:00。毎週月・火曜（祝日なら開館し水曜休館）、年末年始（12/29〜1/4）休館（本文には時刻・曜日を書かず、公式で確かめる形にする）",
+          "sourceUrl": "https://hinosyouninkan.jp/shiseturiyou/"
+        },
+        "citations": [
+          {
+            "url": "https://hinosyouninkan.jp/",
+            "excerpt": "山中兵右衛門家（現在、静岡県を拠点とする）が、日野町にある本宅の家屋敷を町に寄贈されたことを契機に、昭和56年（1981年）10月3日に「近江日野商人館（日野町立歴史民俗資料館）」として開館いたしました。"
+          },
+          {
+            "url": "https://hinosyouninkan.jp/shiseturiyou/",
+            "excerpt": "近江日野商人は、今から約４００年前の江戸時代初期から商い始めた商人で…今もなお多くの店舗が関東地方を中心に経営されています。／昭和１１年から１４年にかけて「お助け普請(失業対策)」として新築され、平成１０年に国の登録有形文化財に指定されました。／奧座敷は書院造りで、座敷(１０畳)と仏間(１０畳)の２室で成り立っています。／毎年の大好評企画展(２・３月)「近江日野に伝わるひな人形展」／休館日 毎週月・火曜日…年末年始（12月29日～1月4日）"
+          },
+          {
+            "url": "https://routing.openstreetmap.de/routed-foot/",
+            "excerpt": "大窪 node1352645415→近江日野商人館 routed-foot 336m 4.48分→5分"
+          }
+        ]
+      },
+      {
+        "name": "馬見岡綿向神社",
+        "time": "14:33",
+        "stayDurationMin": 30,
+        "memo": "近江日野商人館から、日野の町なかを歩いておよそ23分で、馬見岡綿向神社に着きます。日野町の綿向山（標高1,110m）の山頂にまつられた綿向大神を、延暦15年（796）に里宮として今の場所に移してまつった神社で、蒲生上郡の総社として信仰を集めてきました。この地を治めた蒲生家が氏神として守り、江戸時代には日野商人が出世開運の神として敬いました。境内には、滋賀県指定文化財の本殿のほか、日野商人が寄進した拝殿や絵馬殿、石灯籠、石橋があります。例年5月に行われる日野祭は、この神社の春の例祭です。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、商人館の駐車場まで歩いておよそ23分、車でおよそ41分で信楽伝統産業会館へ向かいましょう（あわせておよそ64分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 23
+          }
+        ],
+        "point": {
+          "lat": 35.014956,
+          "lng": 136.261837,
+          "source": {
+            "kind": "osm_node",
+            "id": "9135654555",
+            "note": "amenity=place_of_worship「馬見岡綿向神社」（神社そのものの点）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Umamioka Watamuki-jinja ac (1).jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Umamioka_Watamuki-jinja_ac_(1).jpg",
+            "author": "Asturio Cantabrio",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        ],
+        "marks": [
+          "shrine"
+        ],
+        "hours": {
+          "note": "屋外の神社。時間の定めの記載なし",
+          "sourceUrl": "https://hino-kanko.jp/sight/umamioka/"
+        },
+        "citations": [
+          {
+            "url": "https://hino-kanko.jp/sight/umamioka/",
+            "excerpt": "日野町の最高峰である綿向山（標高１，１１０m）の頂上に鎮座の綿向大神（天穂日命）を、平安時代初期の延暦１５年（西暦７９６年）に里宮として現在の地に遷し祀り、蒲生上郡の総社として信仰をあつめました。／蒲生家が氏神として庇護し、さらに江戸時代には日野商人が出世開運の神として崇敬しました。／滋賀県指定文化財の本殿をはじめ、日野商人が寄進した立派な拝殿や絵馬殿・石灯籠・石橋などがあります。／毎年５月２・３日に行われる…日野祭（県指定無形民俗文化財）は、この神社の春の例祭です。"
+          },
+          {
+            "url": "https://routing.openstreetmap.de/routed-foot/",
+            "excerpt": "近江日野商人館→馬見岡綿向神社 routed-foot 1703m 22.71分→23分（神社の駐車場の公式の案内がないため、商人館の駐車場から歩いて往復。企画運営 11/18 OK）"
+          }
+        ]
+      },
+      {
+        "name": "信楽伝統産業会館",
+        "time": "16:07",
+        "stayDurationMin": 40,
+        "memo": "綿向神社から、商人館の駐車場まで歩いておよそ23分、車でおよそ41分（あわせておよそ64分）で、信楽駅の近くの信楽伝統産業会館に着きます。信楽は、瀬戸・常滑・越前・丹波・備前とともに「日本六古窯」の一つに数えられる焼き物の里です。信楽焼が昭和50年（1975）に国の伝統的工芸品に指定されたのを受けて、昭和52年（1977）に会館ができ、のちに今の信楽駅の近くへ移って建て直されました。常設展示室では、鎌倉時代から今までの信楽焼を見られます。観光案内所もあり、信楽の町歩きの出発点になる場所です。休館の曜日と年末年始の休みは、公式の案内で確かめましょう。この夜は、信楽のまわりの宿に泊まりましょう。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 23
+          },
+          {
+            "mode": "car",
+            "min": 41
+          }
+        ],
+        "point": {
+          "lat": 34.877731,
+          "lng": 136.059249,
+          "source": {
+            "kind": "osm_way",
+            "id": "1088315174",
+            "note": "「信楽伝統産業会館」の Nominatim の中心"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "241109 Shigaraki Pottery Museum Shigaraki Koka Shiga pref Japan01s3.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:241109_Shigaraki_Pottery_Museum_Shigaraki_Koka_Shiga_pref_Japan01s3.jpg",
+            "author": "663highland",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        ],
+        "marks": [],
+        "hours": {
+          "note": "9時〜17時。毎週木曜（祝日なら翌日）、年末年始休館（本文には時刻・曜日を書かず、公式で確かめる形にする）",
+          "sourceUrl": "https://www.city.koka.lg.jp/shigarakiyaki/"
+        },
+        "citations": [
+          {
+            "url": "https://www.city.koka.lg.jp/shigarakiyaki/",
+            "excerpt": "信楽焼は昭和50年、国により伝統的工芸品に指定され、昭和52年、信楽伝統産業会館が開設されました。／信楽高原鐵道の信楽駅の近くに移転・新築されました。広い駐車場があり、観光案内所も併設されています。／瀬戸・常滑・越前・丹波・備前とともに、信楽は日本六古窯（にほんろっこよう）の一つに数えられています。／：午前9時から午後5時／：毎週木曜日（木曜日が祝日の場合は開館し、翌日が休館） 年末年始"
+          },
+          {
+            "url": "https://www.city.koka.lg.jp/6098.htm",
+            "excerpt": "常設展示室 Main exhibition hall 鎌倉時代から現在までの信楽焼を紹介しています。"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "馬見岡綿向神社→商人館 routed-foot 1703m 22.71分→23分。近江日野商人館→信楽伝統産業会館 36.29km 2148.3秒（35.80分）→ ceil+5＝41分"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "滋賀県立陶芸の森",
+        "time": "09:30",
+        "stayDurationMin": 100,
+        "memo": "信楽駅のまわりの宿から、車でおよそ10分で、滋賀県立陶芸の森に着きます。園内のいたるところに、陶芸家の作品が屋外に置かれた、焼き物の公園です。大きな屋外の作品が並び、標高300mからの眺めが広がる「星の広場」、緑の多い「太陽の広場」、メダカがすむ小川の流れる「泉の広場」をめぐれます。信楽産業展示館では、さまざまな会社の信楽焼の品が展示されています。美術館の陶芸館は、展示替えの期間と冬は休館になるので、開いている日は公式の案内で確かめましょう。この後は、車でおよそ54分で、安土駅の南の安土城郭資料館へ向かいましょう。",
+        "legs": [],
+        "point": {
+          "lat": 34.88625,
+          "lng": 136.058571,
+          "source": {
+            "kind": "osm_way",
+            "id": "635871921",
+            "note": "「甲賀市立信楽産業展示館」の Nominatim の中心（陶芸の森の中の、冬も開いている建物。陶芸館は冬季休館のため使わない）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Shigaraki Ceramic Cultural Park01s3872.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shigaraki_Ceramic_Cultural_Park01s3872.jpg",
+            "author": "663highland",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+          }
+        ],
+        "marks": [],
+        "hours": {
+          "note": "9:30〜17:00。毎週月曜（祝日・振替休日なら翌日）休園。陶芸館のみ展示替え期間と冬季は休館（本文には時刻・曜日を書かず、公式で確かめる形にする）",
+          "sourceUrl": "https://www.sccp.jp/guide/open-hour/"
+        },
+        "citations": [
+          {
+            "url": "https://www.sccp.jp/what-sccp-is/about-mori/",
+            "excerpt": "園内にはいたるところに陶芸家の作品を屋外展示、また自然豊かな公園としてもご利用いただけます。／迫力満点の巨大な屋外展示作品群と標高300メートルからの絶景が魅力の星の広場、緑いっぱいで憩いの場にぴったりな太陽の広場、メダカが棲む静かな小川のある泉の広場の3つがあります。／信楽焼産業展示館では、さまざまな種類の各社信楽焼製品を展示しています。"
+          },
+          {
+            "url": "https://www.sccp.jp/guide/open-hour/",
+            "excerpt": "午前9時30分〜午後5時00分／毎週 月曜日 （ただし、月曜日が祝日、および振替休日の場合はその翌日）／陶芸館のみ展示替え期間および冬季は休館します。／駐車場 無料"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "信楽駅 way289011160（34.876921,136.061038）→信楽産業展示館 2.19km 290.8秒（4.85分）→ ceil+5＝10分"
+          }
+        ]
+      },
+      {
+        "name": "安土城郭資料館",
+        "time": "12:04",
+        "stayDurationMin": 30,
+        "memo": "陶芸の森から車でおよそ54分で、JR安土駅の南の広場にある安土城郭資料館に着きます。資料館の専用の駐車場は、駅の南側にあります。館の中には、織田信長が築いた安土城のひな形が、実物の20分の1の大きさで再現されています。安土城は、本格的な天主閣をもった初めての城といわれ、宣教師ルイス・フロイスが本国に送った手紙で、ヨーロッパにも紹介されました。休館日は公式の案内で確かめましょう。この後は、車を駐車場に置いたまま、歩いておよそ4分の安土駅のまわりへ向かいましょう。",
+        "legs": [
+          {
+            "mode": "car",
+            "min": 54
+          }
+        ],
+        "point": {
+          "lat": 35.142061,
+          "lng": 136.133488,
+          "source": {
+            "kind": "osm_way",
+            "id": "450147712",
+            "note": "「安土城郭資料館」building の Nominatim の中心"
+          }
+        },
+        "photos": [],
+        "marks": [],
+        "hours": {
+          "note": "9時〜17時（入館受付16:30まで）。祝日を除く月曜、祝日の翌日、年末年始休館。駅の南に専用の無料駐車場（9:00〜17:00）（本文には時刻・曜日を書かず、公式で確かめる形にする）",
+          "sourceUrl": "https://www.biwako-visitors.jp/spot/detail/1001/"
+        },
+        "citations": [
+          {
+            "url": "https://www.biwako-visitors.jp/spot/detail/1001/",
+            "excerpt": "JR安土駅南広場にある城郭を思わせるような建物が城郭資料館。この資料館には、織田信長が築城した安土城のひな形が、実物の20分の1の大きさで再現されています。／安土城は、本格的な天主閣をもった初めての城といわれます。外国人宣教師ルイス・フロイス（1532-1597）が本国に送った書簡に書いたことで、ヨーロッパ中に紹介された。／駐車場は、安土駅南側に、安土城郭資料館専用場駐車があります。無料でご利用出来ます。／定休日など 祝日をのぞく月曜、祝日の翌日、年末年始"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "信楽産業展示館→安土城郭資料館 way450147712 38.07km 2936.2秒（48.94分）→ ceil+5＝54分"
+          }
+        ]
+      },
+      {
+        "name": "安土駅のまわりで昼食",
+        "time": "12:38",
+        "stayDurationMin": 40,
+        "memo": "安土城郭資料館から歩いておよそ4分、安土駅のまわりで昼食にしましょう。駅の近くには、食事のできる店があります。この後は、資料館の駐車場まで歩いておよそ4分、車でおよそ9分で安土城考古博物館へ向かいましょう（あわせておよそ13分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 4
+          }
+        ],
+        "point": {
+          "lat": 35.14267,
+          "lng": 136.135142,
+          "source": {
+            "kind": "osm_way",
+            "id": "120570629",
+            "note": "highway=secondary「安土停車場桑実寺本堂線」の Nominatim の中心（駅前の名前のある道。OSM で 100m ほどの所に食事の店 way538766709・way538693801 があることを確かめた。店の名前は本文に書かない）"
+          }
+        },
+        "photos": [],
+        "marks": [
+          "lunch"
+        ],
+        "hours": {
+          "note": "昼食のあたり",
+          "sourceUrl": "https://www.biwako-visitors.jp/spot/detail/1001/"
+        },
+        "citations": [
+          {
+            "url": "https://www.openstreetmap.org/way/538766709",
+            "excerpt": "amenity=restaurant（安土駅から約60m）。同じく way538693801 amenity=restaurant（約110m）（昼食のあたりに食事の場所がある出典。店名は本文に書かない）"
+          },
+          {
+            "url": "https://routing.openstreetmap.de/routed-foot/",
+            "excerpt": "安土城郭資料館→安土停車場桑実寺本堂線 way120570629 routed-foot 291m 3.67分→4分"
+          }
+        ]
+      },
+      {
+        "name": "滋賀県立安土城考古博物館",
+        "time": "13:31",
+        "stayDurationMin": 60,
+        "memo": "安土駅のまわりから、資料館の駐車場まで歩いておよそ4分、車でおよそ9分（あわせておよそ13分）で、滋賀県立安土城考古博物館に着きます。安土城と信長、戦国の時代をテーマにした博物館で、2025年3月にリニューアルオープンしました。第一常設展示室では、信長が築いたころの安土城をCGで復元した映像が上映されています。第二常設展示室では、信長や安土城の歴史資料のほか、戦国時代の近江や、観音寺城・小谷城にかかわる資料が展示されています。休館日と年末年始の休みは、公式の案内で確かめましょう。この後は、歩いておよそ1分のとなりの安土城天主 信長の館へ向かいましょう。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 4
+          },
+          {
+            "mode": "car",
+            "min": 9
+          }
+        ],
+        "point": {
+          "lat": 35.149784,
+          "lng": 136.147693,
+          "source": {
+            "kind": "osm_way",
+            "id": "45666259",
+            "note": "tourism=museum「滋賀県立安土城考古博物館」の Nominatim の中心"
+          }
+        },
+        "photos": [],
+        "marks": [],
+        "hours": {
+          "note": "9時〜17時（入館は16時30分まで）。月曜（祝日・休日なら翌日）、12/28〜1/4 休館（本文には時刻・曜日を書かず、公式で確かめる形にする）",
+          "sourceUrl": "https://azuchi-museum.or.jp/information/use/"
+        },
+        "citations": [
+          {
+            "url": "https://www.biwako-visitors.jp/spot/detail/727/",
+            "excerpt": "「安土城と信長・戦国をテーマとする唯一無二の博物館」として、2025年3月にリニューアルオープンしました。／信長が築城した当時の安土城を高精細フルCGにより復元した映像を上映する第一常設展示室、信長や安土城に関する歴史資料、戦国時代の近江、観音寺城(近江八幡市)や小谷城(長浜市)に関する資料を展示する第二常設展示室があります。"
+          },
+          {
+            "url": "https://azuchi-museum.or.jp/information/use/",
+            "excerpt": "9時から17時まで（入館は16時30分まで）／休館日 月曜日（月曜日が祝日・休日の場合は翌日）、12月28日～1月4日"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "安土停車場桑実寺本堂線→安土城郭資料館 routed-foot 291m→4分。安土城郭資料館→考古博物館 way45666259 2.66km 238.7秒（3.98分）→ ceil+5＝9分"
+          }
+        ]
+      },
+      {
+        "name": "安土城天主 信長の館",
+        "time": "14:32",
+        "stayDurationMin": 40,
+        "memo": "考古博物館から歩いておよそ1分で、安土城天主 信長の館に着きます。1992年のスペイン・セビリア万博の日本館で展示された、安土城の天主の最上部、5階と6階の原寸大の復元が、万博の後に安土町に移されて展示されています。金箔を使った外壁や、狩野永徳が描いたと伝えられる金碧障壁画の再現を、間近に見られます。休館日と年末年始の休みは、公式の案内で確かめましょう。この後は、駐車場から車でおよそ21分、長命寺の山の上の駐車場へ。車を止めて、石段を歩いておよそ6分で長命寺へ向かいましょう（あわせておよそ27分）。",
+        "legs": [
+          {
+            "mode": "walk",
+            "min": 1
+          }
+        ],
+        "point": {
+          "lat": 35.148855,
+          "lng": 136.147936,
+          "source": {
+            "kind": "osm_node",
+            "id": "14380660102",
+            "note": "tourism=gallery「安土城天主信長之館」（施設そのものの点。/api/0.6/node/14380660102 で確かめた）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Nobunaga no yakata.JPG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nobunaga_no_yakata.JPG",
+            "author": "うぃき野郎",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        ],
+        "marks": [],
+        "hours": {
+          "note": "月曜（祝日を除く。祝日の場合は翌日が休館）、年末年始（12/28-1/4）休館。駐車場無料（本文には曜日を書かず、公式で確かめる形にする）",
+          "sourceUrl": "https://www.biwako-visitors.jp/spot/detail/729/"
+        },
+        "citations": [
+          {
+            "url": "https://www.biwako-visitors.jp/spot/detail/729/",
+            "excerpt": "1992年「スペイン・セビリア万博」の日本館のメイン館展示として安土城天主の最上部5階6階の部分が、原寸大にて忠実に内部の障壁画と共に復元されその姿を現しました。／万博終了後その「天主」を安土町が譲り受け解体移築し…6階部分に「金箔10万枚」を使用した外壁、「金箔の鯱を乗せた大屋根」が取り付けられました。／定休日など 月曜日（祝日を除く。祝日の場合は翌日が休館）、年末年始(12/28-1/4)"
+          },
+          {
+            "url": "https://www.omi8.com/spot/detail_1076.html",
+            "excerpt": "本館では、1992年セビリア万国博覧会の日本館に出展された安土城天主（5階・6階部分）の原寸大復元を展示しており、金箔外壁や狩野永徳の金碧障壁画など、当時の装飾を間近に見ることができます。"
+          },
+          {
+            "url": "https://routing.openstreetmap.de/routed-foot/",
+            "excerpt": "考古博物館→信長の館 node14380660102 routed-foot 64m 0.85分→1分"
+          }
+        ]
+      },
+      {
+        "name": "長命寺",
+        "time": "15:39",
+        "stayDurationMin": 55,
+        "memo": "信長の館から車でおよそ21分、長命寺の山の上の駐車場に車を止め、石段を歩いておよそ6分（あわせておよそ27分）で、長命寺に着きます。長命寺山の標高約250mの山腹にある寺で、西国三十三所の第31番の札所です。武内宿禰がこの山で長寿を祈ったといわれ、寺を開いたのは聖徳太子と伝えられます。湖岸のそばからは、808段といわれる長い石段が続きます。境内からは、琵琶湖を見渡せます。石段は急なところがあるので、雨や雪の後は特に、足もとに気をつけてのぼりましょう。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。この後は、駐車場まで石段を歩いておよそ6分、車でおよそ17分で近江八幡駅へ戻り、車を返しましょう（あわせておよそ23分）。",
+        "legs": [
+          {
+            "mode": "car",
+            "min": 21
+          },
+          {
+            "mode": "walk",
+            "min": 6,
+            "basis": {
+              "kind": "official",
+              "sourceUrl": "https://www.biwako-visitors.jp/spot/detail/3663/",
+              "note": "公式「８合目の駐車場からも階段はあります（５〜６分程度）」"
+            }
+          }
+        ],
+        "point": {
+          "lat": 35.162547,
+          "lng": 136.064016,
+          "source": {
+            "kind": "osm_way",
+            "id": "790735543",
+            "note": "amenity=place_of_worship「長命寺」の Nominatim の中心（寺そのものの地物）"
+          }
+        },
+        "photos": [
+          {
+            "commonsFile": "Chomeiji06n4000.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chomeiji06n4000.jpg",
+            "author": "663highland",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+          }
+        ],
+        "marks": [
+          "temple",
+          "rental_return"
+        ],
+        "hours": {
+          "note": "無休（開いている時間は出典で食い違う: omi8 8:00〜17:00、びわこビジターズビューロー 午前9時〜午後5時45分。本文には時刻を書かない）",
+          "sourceUrl": "https://www.omi8.com/spot/detail_1122.html"
+        },
+        "citations": [
+          {
+            "url": "https://www.biwako-visitors.jp/spot/detail/3663/",
+            "excerpt": "市の北西端、長命寺山（333m）の標高約250mの山腹にある寺院。西国三十三カ所第31番札所で／武内宿禰（すくね）がこの山で長寿を祈ったといい、開基は聖徳太子と伝えられます。／湖岸のそばから808段といわれる長い石段を登ると、諸堂の屋根の線が美しく重なりあっています。／・８合目の駐車場からも階段はあります（５〜６分程度）・参道（林道）は大型バスの通行は不可です。"
+          },
+          {
+            "url": "https://www.omi8.com/spot/detail_1122.html",
+            "excerpt": "琵琶湖を一望できる高台にある寺院。西国三十三所観音霊場の札所であり、多くの参拝客が訪れます。／8:00~17:00／無休（三重塔の指定は出典で食い違うので本文に書かない）"
+          },
+          {
+            "url": "https://router.project-osrm.org/",
+            "excerpt": "信長の館→長命寺 way790735543 11.75km 922.5秒（15.38分）→ ceil+5＝21分。8合目の駐車場から石段 約6分（公式）。長命寺→近江八幡駅 8.82km 700秒（11.67分）→ ceil+5＝17分（帰りは石段6分とあわせて約23分）"
+          }
+        ]
+      }
+    ]
+  ]
+}
