@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { formatDate, ACCOUNT_STATUS_LABEL, ITINERARY_STATUS_LABEL } from "@/lib/format";
 import { getActiveAdmin } from "@/lib/admin-guard";
 import { PlannerAccountActions } from "@/components/planner-account-actions";
+import { PlannerWebsiteUrlRow } from "@/components/planner-website-url-row";
 
 export default async function PlannerAccountDetailPage({
   params,
@@ -125,6 +126,12 @@ export default async function PlannerAccountDetailPage({
               <span className="text-muted-foreground">住んでいる都道府県</span>
               <span>{planner.plannerHomeArea?.name ?? "未設定"}</span>
             </div>
+            <PlannerWebsiteUrlRow plannerId={planner.id} websiteUrl={planner.plannerWebsiteUrl} />
+            {planner.plannerWebsiteUrlDeletedByAdminAt && (
+              <p className="text-xs text-muted-foreground text-right">
+                {formatDate(planner.plannerWebsiteUrlDeletedByAdminAt)}に削除済み(本人はまだ未確認)
+              </p>
+            )}
           </div>
           <div className="h-px bg-muted my-3.5" />
           <div className="text-sm font-bold text-muted-foreground mb-2">プランニングできる都道府県</div>

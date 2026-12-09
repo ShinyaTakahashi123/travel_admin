@@ -31,6 +31,9 @@ import { prisma } from "@/lib/prisma";
 //    してよい画像がいつまでも消せなくなる
 // 6. アカウントの連携(docs/specs/20260928-account-link.md)の使い捨ての合言葉(AccountLinkNonce)・
 //    受け取りの印(AccountLinkReceipt)のうち、期限切れのものを削除する(3節)
+// 7. プランナーのブログ・サイトのURLを変えたときの前の値(UserAccount.plannerWebsiteUrlPreviousUrl)
+//    のうち、変えてから6か月を過ぎたものをnullにする(見回り・権利侵害の申告対応のための
+//    保存期間。docs/specs/20261209-planner-profile-url-card.md 6-3節。今のURL・変えた日時は消さない)
 // ※ IPアドレスの値・メールアドレス・名前などの個人情報自体はログに出さない（件数のみ）
 export const maxDuration = 60;
 
@@ -138,6 +141,11 @@ export async function GET(request: Request) {
     prisma.accountLinkReceipt.deleteMany({ where: { expiresAt: { lt: now } } }),
   ]);
 
+  const plannerWebsiteUrlPreviousPurged = await prisma.userAccount.updateMany({
+    where: { plannerWebsiteUrlUpdatedAt: { lt: ipCutoff }, plannerWebsiteUrlPreviousUrl: { not: null } },
+    data: { plannerWebsiteUrlPreviousUrl: null },
+  });
+
   const result = {
     rateLimitEvents: rateLimitEvents.count,
     ipCleared: { comments: comments.count, itineraries: itineraries.count },
@@ -145,6 +153,7 @@ export async function GET(request: Request) {
     auditLogsPurged: auditLogsPurged.count,
     tripContentCleared: { descriptions: tripDescriptionsCleared, spotContent: tripSpotContentCleared },
     accountLinkExpiredPurged: { nonces: accountLinkNoncesPurged.count, receipts: accountLinkReceiptsPurged.count },
+    plannerWebsiteUrlPreviousPurged: plannerWebsiteUrlPreviousPurged.count,
   };
   console.log("[cleanup-rate-limits]", JSON.stringify(result));
   return NextResponse.json(result);

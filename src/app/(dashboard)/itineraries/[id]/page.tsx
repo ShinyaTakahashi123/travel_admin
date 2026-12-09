@@ -197,6 +197,13 @@ export default async function ItineraryDetailAdminPage({
                 ? `公開日: ${formatDate(itinerary.reviewedAt)}`
                 : ""}
           </div>
+          {itinerary.plannerAccount.plannerWebsiteUrl && (
+            <div className="text-sm text-muted-foreground mt-1">
+              プランナーのブログ・サイトのURL:{" "}
+              <span className="select-all break-all">{itinerary.plannerAccount.plannerWebsiteUrl}</span>
+              {" "}（しおりに出てくるお店を報酬つきで宣伝していないか、軽く見てください）
+            </div>
+          )}
         </div>
 
         <div className="flex items-start gap-2.5 flex-wrap">

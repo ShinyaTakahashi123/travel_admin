@@ -58,9 +58,12 @@ export default async function PlannerManagementPage({
           />
         </form>
       </div>
-      <p className="text-sm text-muted-foreground mb-5">
+      <p className="text-sm text-muted-foreground mb-2">
         プランナーサイトのアカウント一覧です（しおりを投稿・編集できるアカウント）。
       </p>
+      <Link href="/planners/website-url-changes" className="text-sm font-bold text-primary underline mb-5 inline-block">
+        URLが変わったアカウントの一覧 →
+      </Link>
 
       <div className="bg-card border border-border rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">

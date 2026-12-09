@@ -463,6 +463,32 @@ export async function setUserAccountLegalHold(userAccountId: string, legalHold: 
   });
 }
 
+// プランナーのブログ・サイトのURLを削除する(消すだけ。書き換えはできない。
+// docs/specs/20261209-planner-profile-url-card.md 6-3節)。前の値の履歴
+// (plannerWebsiteUrlPreviousUrl/plannerWebsiteUrlUpdatedAt)は、本人が自分で変えたときの
+// 見回り用の記録なので、admin削除では変えない。本人には編集画面で案内を出す
+// (plannerWebsiteUrlDeletedByAdminAt)
+export async function deletePlannerWebsiteUrl(plannerAccountId: string): Promise<ActionResult> {
+  return run(async () => {
+    const admin = await requireAdmin();
+    await prisma.$transaction(async (tx) => {
+      await tx.userAccount.update({
+        where: { id: plannerAccountId },
+        data: { plannerWebsiteUrl: null, plannerWebsiteUrlDeletedByAdminAt: new Date() },
+      });
+      await tx.adminAuditLog.create({
+        data: {
+          adminId: admin.id,
+          action: "delete_planner_website_url",
+          targetType: "user_account",
+          targetId: plannerAccountId,
+        },
+      });
+    });
+    revalidatePath(`/planners/${plannerAccountId}`);
+  });
+}
+
 // 削除前6か月以内の投稿を、退会後の保存記録(DeletedAccountRecord)に移してから削除する
 // (利用者本人が画面から退会する場合と同じ扱い。user-site/planner-site の
 // deleteMyAccount と対応。アカウント統合(段階3、2026-10-25、3-2-2節 操作B)により、
