@@ -472,6 +472,10 @@ export async function deletePlannerWebsiteUrl(plannerAccountId: string): Promise
   return run(async () => {
     const admin = await requireAdmin();
     await prisma.$transaction(async (tx) => {
+      const before = await tx.userAccount.findUniqueOrThrow({
+        where: { id: plannerAccountId },
+        select: { plannerWebsiteUrl: true },
+      });
       await tx.userAccount.update({
         where: { id: plannerAccountId },
         data: { plannerWebsiteUrl: null, plannerWebsiteUrlDeletedByAdminAt: new Date() },
@@ -482,6 +486,8 @@ export async function deletePlannerWebsiteUrl(plannerAccountId: string): Promise
           action: "delete_planner_website_url",
           targetType: "user_account",
           targetId: plannerAccountId,
+          // 消す前のURLを残す(企画運営・法務指示2026-12-09)
+          detail: { url: before.plannerWebsiteUrl },
         },
       });
     });
