@@ -121,6 +121,7 @@ async function main() {
         DAY1_ID,
         [
           ...before.map((s) => ({ id: s.id, data: {} })),
+          { id: tenmanguSpot.id, data: {} },
           {
             id: homotsudenSpot.id,
             data: {

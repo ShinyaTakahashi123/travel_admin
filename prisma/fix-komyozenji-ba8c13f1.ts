@@ -162,7 +162,9 @@ async function main() {
             placeMasterId: HOMOTSUDEN,
             lat: "33.520754",
             lng: "130.535354",
-            ...timeLegs(p.h, p.m, p.stay, p.legs),
+            visitTime: t(p.h, p.m),
+            stayDurationMin: p.stay,
+            transitLegs: { create: legsCreate(p.legs) },
             memo: MEMO[HOMOTSUDEN],
           },
         };
