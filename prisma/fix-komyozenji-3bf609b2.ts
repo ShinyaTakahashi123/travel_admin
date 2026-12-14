@@ -1,0 +1,152 @@
+/**
+ * 光明禅寺の拝観休止による差し替え(docs/specs 企画運営2026-12-14伝達、太宰府市の文化財ページ
+ * https://www.city.dazaifu.lg.jp/site/bunkazai/40241.html 2025-03-26更新「なお、現在、光明寺の拝観は
+ * 受け付けていません」を根拠)。対象: 3bf609b2「竈門神社と光明禅寺、太宰府の縁結びと史跡を巡るプラン」
+ * (日帰り)1日目。タイトルに「光明禅寺」が入っているため、タイトル・説明文も直す対象。
+ *
+ * もとの光明禅寺(#4)のメモは、そこへ向かう道すがら梅ヶ枝餅の店が並ぶことを理由にこの日の唯一の
+ * 昼食を割り当てていた。候補の宝物殿・菅公歴史館・天開稲荷社はいずれも天満宮の境内(鳥居の内側)で
+ * 食事処がないため、そのまま差し替えると昼食の場所がなくなってしまう。そこで、光明禅寺とほぼ同じ
+ * 位置(150mほどの違い)にある太宰府天満宮参道に差し替え、昼食の一文もそのまま参道の実際の店に
+ * 結びつけた。
+ *
+ * 区間はrouted-foot/routed-car(2026-12-14)で測り直した:
+ *   九州国立博物館→太宰府天満宮参道(歩き): 668.1m・534.6秒→ceil9分
+ *   太宰府天満宮参道→坂本八幡宮(車。歩きは2129秒=36分近くかかるため車のまま):
+ *     3068.2m・422.9秒→ceil8分、OSRMは駐車・信号を含まないためceil8+5(駐車)=13分
+ *
+ * 時刻: #3博物館(11:40,stay90,もとのまま)→#4参道13:19(leg9,stay60)→#5坂本八幡宮14:32(leg13,
+ *   stay25,もとのまま)→以降#6〜#8はleg・stayもとのまま、時刻だけ+2分(14:30→14:32の差分を
+ *   そのまま伝播)。最終出発16:45(日帰りの決まり16:30〜17:00の内)。
+ *
+ * タイトル・説明文: 「光明禅寺」を外し、差し替えた参道のグルメにふれる形にした。
+ *
+ * 使い方(admin-site): npm run prod -- npx tsx prisma/fix-komyozenji-3bf609b2.ts [--commit]
+ */
+import { prisma } from "../src/lib/prisma";
+import { setDaySpotOrder } from "./lib/spot-order";
+
+const COMMIT = process.argv.includes("--commit");
+
+const ITINERARY_ID = "3bf609b2-ae6f-44ac-8c77-801dc4c56157";
+const DAY1_ID = "b50c4d75-979b-4ce0-a3cb-61e2c6d2e2d1";
+const KOMYOZENJI_PM = "658ff522-5061-42f0-a81a-2b50ec01db86";
+const SANDO_PM = "f44767b4-6183-4814-a69f-3d1be92a7dce";
+
+const OLD_TITLE = "竈門神社と光明禅寺、太宰府の縁結びと史跡を巡るプラン";
+const NEW_TITLE = "竈門神社と参道グルメ、太宰府の縁結びと史跡を巡るプラン";
+const OLD_DESC =
+  "定番の天満宮参拝に加えて、縁結びで人気の竈門神社や、苔むした庭が美しい光明禅寺など、静かな太宰府の魅力を発見する日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
+const NEW_DESC =
+  "定番の天満宮参拝に加えて、縁結びで人気の竈門神社や、名物の梅ヶ枝餅で賑わう天満宮参道など、太宰府ならではの魅力を巡る日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
+
+const SANDO_MEMO =
+  "九州国立博物館からは徒歩9分ほどです。太宰府天満宮の表参道には、名物の梅ヶ枝餅を扱う店をはじめ、土産物店や飲食店が軒を連ねています。道真公を慕った近所の老婆が、好物の餅を梅の枝に刺して差し入れたという言い伝えが、梅ヶ枝餅の由来のひとつとして知られています。ここ参道の店で昼食をとりましょう。食べ歩きをしながら、太宰府らしい賑わいを楽しみましょう。";
+const SAKAMOTO_MEMO_OPEN = "太宰府天満宮参道からは車でおよそ13分です。";
+
+async function main() {
+  const itin = await prisma.itinerary.findUnique({ where: { id: ITINERARY_ID }, select: { title: true, description: true } });
+  if (itin?.title !== OLD_TITLE) throw new Error(`title不一致: ${itin?.title}`);
+  if (itin?.description !== OLD_DESC) throw new Error(`description不一致: ${itin?.description}`);
+
+  const day = await prisma.day.findUnique({
+    where: { id: DAY1_ID },
+    include: { spots: { orderBy: { orderNo: "asc" }, include: { transitLegs: { orderBy: { orderNo: "asc" } } } } },
+  });
+  if (!day || day.itineraryId !== ITINERARY_ID) throw new Error("day/itinerary不一致");
+  const expectedPm = [
+    "ef62ec1d-bb48-4210-b7c8-a656ce97194c",
+    "3ab62672-baf6-45b2-97e9-1432c403e9be",
+    "847f2865-a699-4d79-8af1-cce3d8c65fd7",
+    KOMYOZENJI_PM,
+    "5c2968a1-6a43-47c9-b004-58ffbc5fdbdb",
+    "ab2be053-1730-41e4-a9ec-b78af26c67f6",
+    "a4c18fb6-eeb8-474a-af99-5df3404abdea",
+    "80d52f07-b1df-4238-a8f9-7e998e8de97f",
+  ];
+  if (day.spots.map((s) => s.placeMasterId).join() !== expectedPm.join()) throw new Error(`構成が想定と違います: ${day.spots.map((s) => s.placeMasterId).join()}`);
+
+  console.log("=== もとの並び ===");
+  for (const s of day.spots) console.log(`[orderNo=${s.orderNo}] ${s.name} id=${s.id} visitTime=${s.visitTime?.toISOString().slice(11, 16)} stay=${s.stayDurationMin}`);
+
+  const komyozenjiSpot = day.spots[3];
+  const sakamotoSpot = day.spots[4];
+  const after = day.spots.slice(5); // #6〜#8(政庁跡・戒壇院・観世音寺)
+
+  const shiftMin = (d: Date, min: number) => {
+    const total = d.getUTCHours() * 60 + d.getUTCMinutes() + min;
+    return new Date(Date.UTC(1970, 0, 1, Math.floor(total / 60), total % 60));
+  };
+  const sakamotoOld = sakamotoSpot.visitTime!; // 14:30
+  const sakamotoNew = new Date(Date.UTC(1970, 0, 1, 14, 32));
+  const deltaMin = (sakamotoNew.getUTCHours() * 60 + sakamotoNew.getUTCMinutes()) - (sakamotoOld.getUTCHours() * 60 + sakamotoOld.getUTCMinutes());
+  console.log(`\n坂本八幡宮: ${sakamotoOld.toISOString().slice(11, 16)} → ${sakamotoNew.toISOString().slice(11, 16)} (差${deltaMin}分、#6以降へ伝播)`);
+
+  const afterShifted = after.map((s) => ({ id: s.id, data: { visitTime: shiftMin(s.visitTime!, deltaMin) } }));
+  console.log("検算(#6以降):");
+  for (let i = 0; i < after.length; i++) console.log(`  ${after[i].name}: ${after[i].visitTime?.toISOString().slice(11, 16)} → ${afterShifted[i].data.visitTime.toISOString().slice(11, 16)}`);
+  const lastEnd = afterShifted[afterShifted.length - 1].data.visitTime.getUTCHours() * 60 + afterShifted[afterShifted.length - 1].data.visitTime.getUTCMinutes() + after[after.length - 1].stayDurationMin!;
+  console.log(`最終出発: ${String(Math.floor(lastEnd / 60)).padStart(2, "0")}:${String(lastEnd % 60).padStart(2, "0")} (日帰りの決まり16:30〜17:00)`);
+
+  console.log("\n=== 直したメモ ===");
+  console.log(`■ 太宰府天満宮参道(新規)\n${SANDO_MEMO}\n`);
+  console.log(`■ 坂本八幡宮(opening差し替え)\n${SAKAMOTO_MEMO_OPEN}(以下もとのまま)\n`);
+  console.log(`■ title\n${NEW_TITLE}\n`);
+  console.log(`■ description\n${NEW_DESC}\n`);
+
+  for (const w of ["ください", "おすすめ", "よいでしょう"]) {
+    if (SANDO_MEMO.includes(w)) console.log(`⚠ 「${w}」があります(参道)`);
+  }
+
+  if (!COMMIT) {
+    console.log("\n確認モードです。--commit で書き込みます。光明禅寺のSpot行(id=" + komyozenjiSpot.id + ")は削除します。");
+    return;
+  }
+
+  const sakamotoFullMemoOld = sakamotoSpot.memo ?? "";
+  if (!sakamotoFullMemoOld.startsWith("光明禅寺からは車で移動します。")) throw new Error("坂本八幡宮memoの書き出しが想定と違います: " + sakamotoFullMemoOld.slice(0, 30));
+  const sakamotoFullMemoNew = SAKAMOTO_MEMO_OPEN + sakamotoFullMemoOld.slice("光明禅寺からは車で移動します。".length);
+
+  await prisma.$transaction(
+    async (tx) => {
+      await tx.itinerary.update({ where: { id: ITINERARY_ID }, data: { title: NEW_TITLE, description: NEW_DESC } });
+      await setDaySpotOrder(
+        DAY1_ID,
+        [
+          ...day.spots.slice(0, 3).map((s) => ({ id: s.id, data: {} })),
+          {
+            create: {
+              name: "太宰府天満宮参道",
+              placeMasterId: SANDO_PM,
+              lat: "33.519539",
+              lng: "130.533487",
+              visitTime: new Date(Date.UTC(1970, 0, 1, 13, 19)),
+              stayDurationMin: 60,
+              memo: SANDO_MEMO,
+              transitLegs: { create: [{ orderNo: 1, transitMode: "walk", transitDurationMin: 9, transitLine: null }] },
+            },
+          },
+          {
+            id: sakamotoSpot.id,
+            data: {
+              visitTime: sakamotoNew,
+              memo: sakamotoFullMemoNew,
+              transitLegs: { deleteMany: {}, create: [{ orderNo: 1, transitMode: "car", transitDurationMin: 13, transitLine: null }] },
+            },
+          },
+          ...afterShifted,
+        ] as never,
+        { tx, remove: [komyozenjiSpot.id] }
+      );
+    },
+    { timeout: 60000 }
+  );
+  console.log("\n書き込みました。");
+}
+
+main()
+  .catch((e) => {
+    console.error("エラー:", e?.code, e?.message?.slice(0, 600));
+    process.exit(1);
+  })
+  .finally(() => prisma.$disconnect());
