@@ -17,4 +17,6 @@ export const THEME_IMAGE_CATALOG: { path: string; name: string }[] = [
   { path: "/themes/theme-fruit-picking.svg", name: "味覚狩り" },
   { path: "/themes/theme-classic.svg", name: "定番観光" },
   { path: "/themes/theme-student.svg", name: "学生旅行" },
+  { path: "/themes/theme-henro.svg", name: "お遍路（四国八十八か所）" },
+  { path: "/themes/theme-sake-brewery.svg", name: "酒蔵めぐり" },
 ];
