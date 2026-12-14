@@ -19,7 +19,22 @@
  *   stay25,もとのまま)→以降#6〜#8はleg・stayもとのまま、時刻だけ+2分(14:30→14:32の差分を
  *   そのまま伝播)。最終出発16:45(日帰りの決まり16:30〜17:00の内)。
  *
- * タイトル・説明文: 「光明禅寺」を外し、差し替えた参道のグルメにふれる形にした。
+ * タイトル・説明文: 「光明禅寺」を外し、差し替えた参道にふれる形にした。
+ *
+ * 2026-12-14 内容確認1・法務2・企画運営の指摘を反映(修正1回目):
+ *   - 参道のメモが既存の参道メモ(5e60c093・4b895db6・5d99295d)と22字一致(「餅を梅の枝に刺して
+ *     差し入れたという言い伝えが」)していたため、言い回しを変えた。由来自体は天満宮公式
+ *     (https://www.dazaifutenmangu.or.jp/about/tenjinsama-ume)で確かめた
+ *   - 「近所の老婆」→「近くに住むおばあさん」、「ここ参道の店で」→「参道の店で」
+ *   - 「食べ歩きをしながら」はitinerary-rules.md「食べ歩きを勧めない」に当たるため
+ *     「買い物や食事を楽しみながら」に変更
+ *   - タイトルの「縁結び」は、タイトル・タグで使わない決まり(2026-10-12決定)に当たるため
+ *     「祈り」に差し替え、新題名の「参道グルメ」も宣伝調のため「天満宮参道」に変更。
+ *     説明文の新しい一文も「名物の梅ヶ枝餅で賑わう」→「梅ヶ枝餅を焼く店が並ぶ」に(宣伝調を弱める)。
+ *     もとからある説明文の「縁結びで人気の竈門神社」は、今回の変更対象外のため触れていない
+ *     (削るかどうかは企画運営・法務に確認依頼中)
+ *   - 坂本八幡宮の祈りの一文を、今の決まりの形「今も祈りが続く場所ですので、静かに、敬意を
+ *     もってお参りしましょう。」にそろえた(企画運営の指示、触るメモだけ)
  *
  * 使い方(admin-site): npm run prod -- npx tsx prisma/fix-komyozenji-3bf609b2.ts [--commit]
  */
@@ -34,15 +49,17 @@ const KOMYOZENJI_PM = "658ff522-5061-42f0-a81a-2b50ec01db86";
 const SANDO_PM = "f44767b4-6183-4814-a69f-3d1be92a7dce";
 
 const OLD_TITLE = "竈門神社と光明禅寺、太宰府の縁結びと史跡を巡るプラン";
-const NEW_TITLE = "竈門神社と参道グルメ、太宰府の縁結びと史跡を巡るプラン";
+const NEW_TITLE = "竈門神社と天満宮参道、太宰府の祈りと史跡を巡るプラン";
 const OLD_DESC =
   "定番の天満宮参拝に加えて、縁結びで人気の竈門神社や、苔むした庭が美しい光明禅寺など、静かな太宰府の魅力を発見する日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
 const NEW_DESC =
-  "定番の天満宮参拝に加えて、縁結びで人気の竈門神社や、名物の梅ヶ枝餅で賑わう天満宮参道など、太宰府ならではの魅力を巡る日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
+  "定番の天満宮参拝に加えて、縁結びで人気の竈門神社や、梅ヶ枝餅を焼く店が並ぶ天満宮参道など、太宰府ならではの魅力を巡る日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
 
 const SANDO_MEMO =
-  "九州国立博物館からは徒歩9分ほどです。太宰府天満宮の表参道には、名物の梅ヶ枝餅を扱う店をはじめ、土産物店や飲食店が軒を連ねています。道真公を慕った近所の老婆が、好物の餅を梅の枝に刺して差し入れたという言い伝えが、梅ヶ枝餅の由来のひとつとして知られています。ここ参道の店で昼食をとりましょう。食べ歩きをしながら、太宰府らしい賑わいを楽しみましょう。";
+  "九州国立博物館からは徒歩9分ほどです。太宰府天満宮の表参道には、名物の梅ヶ枝餅を扱う店をはじめ、土産物店や飲食店が軒を連ねています。左遷された道真公を気の毒に思った近くに住むおばあさんが、好物の餅を梅の枝につけて差し入れたことに由来すると伝えられており、梅ヶ枝餅の名の由来のひとつとして知られています。参道の店で昼食をとりましょう。買い物や食事を楽しみながら、太宰府らしい賑わいを味わいましょう。";
 const SAKAMOTO_MEMO_OPEN = "太宰府天満宮参道からは車でおよそ13分です。";
+const SAKAMOTO_PRAYER_OLD = "静かな神社です。静かに、敬意をもってお参りしましょう。";
+const SAKAMOTO_PRAYER_NEW = "静かな神社です。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。";
 
 async function main() {
   const itin = await prisma.itinerary.findUnique({ where: { id: ITINERARY_ID }, select: { title: true, description: true } });
@@ -82,6 +99,12 @@ async function main() {
   const deltaMin = (sakamotoNew.getUTCHours() * 60 + sakamotoNew.getUTCMinutes()) - (sakamotoOld.getUTCHours() * 60 + sakamotoOld.getUTCMinutes());
   console.log(`\n坂本八幡宮: ${sakamotoOld.toISOString().slice(11, 16)} → ${sakamotoNew.toISOString().slice(11, 16)} (差${deltaMin}分、#6以降へ伝播)`);
 
+  const sakamotoFullMemoOld = sakamotoSpot.memo ?? "";
+  if (!sakamotoFullMemoOld.startsWith("光明禅寺からは車で移動します。")) throw new Error("坂本八幡宮memoの書き出しが想定と違います: " + sakamotoFullMemoOld.slice(0, 30));
+  if (!sakamotoFullMemoOld.includes(SAKAMOTO_PRAYER_OLD)) throw new Error("坂本八幡宮memoの祈りの一文が想定と違います");
+  const sakamotoBody = sakamotoFullMemoOld.slice("光明禅寺からは車で移動します。".length).replace(SAKAMOTO_PRAYER_OLD, SAKAMOTO_PRAYER_NEW);
+  const sakamotoFullMemoNew = SAKAMOTO_MEMO_OPEN + sakamotoBody;
+
   const afterShifted = after.map((s) => ({ id: s.id, data: { visitTime: shiftMin(s.visitTime!, deltaMin) } }));
   console.log("検算(#6以降):");
   for (let i = 0; i < after.length; i++) console.log(`  ${after[i].name}: ${after[i].visitTime?.toISOString().slice(11, 16)} → ${afterShifted[i].data.visitTime.toISOString().slice(11, 16)}`);
@@ -90,22 +113,20 @@ async function main() {
 
   console.log("\n=== 直したメモ ===");
   console.log(`■ 太宰府天満宮参道(新規)\n${SANDO_MEMO}\n`);
-  console.log(`■ 坂本八幡宮(opening差し替え)\n${SAKAMOTO_MEMO_OPEN}(以下もとのまま)\n`);
+  console.log(`■ 坂本八幡宮(opening差し替え・祈りの一文を決まりの形に)\n${sakamotoFullMemoNew}\n`);
   console.log(`■ title\n${NEW_TITLE}\n`);
   console.log(`■ description\n${NEW_DESC}\n`);
 
-  for (const w of ["ください", "おすすめ", "よいでしょう"]) {
+  for (const w of ["おすすめ", "よいでしょう", "食べ歩き"]) {
     if (SANDO_MEMO.includes(w)) console.log(`⚠ 「${w}」があります(参道)`);
   }
+  if (SANDO_MEMO.includes("ください")) console.log("⚠ 「ください」があります(参道)");
+  if (sakamotoFullMemoNew.replace(/お参りしましょう/g, "").includes("ください")) console.log("⚠ 「ください」があります(坂本八幡宮)");
 
   if (!COMMIT) {
     console.log("\n確認モードです。--commit で書き込みます。光明禅寺のSpot行(id=" + komyozenjiSpot.id + ")は削除します。");
     return;
   }
-
-  const sakamotoFullMemoOld = sakamotoSpot.memo ?? "";
-  if (!sakamotoFullMemoOld.startsWith("光明禅寺からは車で移動します。")) throw new Error("坂本八幡宮memoの書き出しが想定と違います: " + sakamotoFullMemoOld.slice(0, 30));
-  const sakamotoFullMemoNew = SAKAMOTO_MEMO_OPEN + sakamotoFullMemoOld.slice("光明禅寺からは車で移動します。".length);
 
   await prisma.$transaction(
     async (tx) => {
