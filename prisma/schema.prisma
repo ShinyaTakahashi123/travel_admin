@@ -97,6 +97,14 @@ model PlaceMaster {
   // OpenStreetMap/Nominatim由来はODbLの出典表示が必要なため、地図の隅の表示に使う)
   positionSource   String?   @map("position_source")
   verifiedAt       DateTime? @map("verified_at") @db.Date // 最後に確かめた日
+  // スポットごとのページ(/spot/[id])用の紹介文(100〜200字。しおりの中のメモ・説明文とは
+  // 別の文。docs/specs/20261214-spot-pages.md)
+  introText        String?   @map("intro_text")
+  // 紹介文の事実を確かめた日(制作が出典つきで確認・法務2が✅)。これが入るまでページは出さない
+  introVerifiedAt  DateTime? @map("intro_verified_at") @db.Date
+  // 台帳の写真(上のphotoUrl)を、スポットごとのページで使ってよいか8章の決まりで
+  // 確かめた日(制作が確認・法務2が✅)。nullのときは写真を出さない
+  photoCheckedAt   DateTime? @map("photo_checked_at") @db.Date
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
   updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz
 
