@@ -25,16 +25,20 @@
  *   大宰府展示館→大宰府政庁跡: 213.8m・170.9秒→ceil3分
  *   大宰府政庁跡→戒壇院: 788.7m・630.9秒→ceil11分(もとの戒壇院→政庁跡11分と同じ値)
  *   戒壇院→観世音寺: 139.0m・128.2秒→ceil3分
- *   観世音寺→太宰府天満宮参道: 徒歩1335.4秒(22分)は長すぎるためバスのまま。もとの政庁跡→参道
- *     バス15分(car359.6秒=6.0分)との比率から、観世音寺→参道car282.3秒(4.7分)をもとに
- *     15×(4.7/6.0)≒12分とした
  *
- * 時刻: 展示館09:21(stay30)→政庁跡09:54(leg3,stay35)→戒壇院10:40(leg11,stay28)→
- *   観世音寺11:11(leg3,stay40)→参道12:03(leg12,stay50)→天満宮12:59(leg6、もとのまま)→
- *   博物館14:05(leg6、もとのまま)→竈門神社15:30(leg15、もとのまま)→16:32終了
- *   (日帰りの決まり16:30〜17:00の内)
+ * 2026-12-14 内容確認1の指摘を反映(修正2回目、routed-foot/routed-carで測り直し):
+ *   - 観世音寺→参道は、バスの比率からの見積り(12分、時刻表で確かめた値ではない)ではなく、
+ *     405行目の決まりどおり歩き(1335秒→23分、25分以内)にした。結果、参道の到着はもとの
+ *     12:14と同じになった(観世音寺終了11:51+23分)。
+ *   - 天満宮→博物館(#6以降、この日なので直す区間)は、もとの値6分のままだったが測ると
+ *     724秒(13分)だったため直した(408行目「短すぎる区間は必ず直す」)。
+ *   結果、天満宮13:10(もとのまま)→博物館14:23(+7分)→竈門神社15:48(+7分)→16:50終了
+ *   (日帰りの決まり16:30〜17:00の内)。
  *
  * 説明文: 書き出しを「苔の庭が美しい光明禅寺から」→「大宰府の歴史を伝える大宰府展示館から」に変更。
+ * 法務2の指摘(修正2回目): 並びが展示館→政庁跡→戒壇院→観世音寺に変わったのに、説明文の順番が
+ * 「観世音寺、戒壇院」のままで逆だったため、「戒壇院、観世音寺」に直した(政庁跡は説明文にもとから
+ * 出てこない)。
  *
  * 使い方(admin-site): npm run prod -- npx tsx prisma/fix-komyozenji-0c357818.ts [--commit]
  */
@@ -49,7 +53,7 @@ const KOMYOZENJI_PM = "658ff522-5061-42f0-a81a-2b50ec01db86";
 const TENJIKAN_PM = "9866af01-9f61-4c51-96b3-e8ec5f508e41";
 
 const OLD_DESC = "苔の庭が美しい光明禅寺から、観世音寺、戒壇院、名物の梅ヶ枝餅が並ぶ太宰府天満宮参道、縁結びで人気の竈門神社まで。太宰府の歴史と参道グルメを1日で楽しむプランです。";
-const NEW_DESC = "大宰府の歴史を伝える大宰府展示館から、観世音寺、戒壇院、名物の梅ヶ枝餅が並ぶ太宰府天満宮参道、縁結びで人気の竈門神社まで。太宰府の歴史と参道グルメを1日で楽しむプランです。";
+const NEW_DESC = "大宰府の歴史を伝える大宰府展示館から、戒壇院、観世音寺、名物の梅ヶ枝餅が並ぶ太宰府天満宮参道、縁結びで人気の竈門神社まで。太宰府の歴史と参道グルメを1日で楽しむプランです。";
 
 const TENJIKAN_MEMO =
   "1日目は、大宰府の歴史を今に伝える大宰府展示館からです。大宰府史跡の発掘調査で出土した品々をはじめ、かつて「西の都」として栄えた大宰府の歴史と文化を紹介する資料館で、古代の街並みをイメージしたジオラマを通じて、往時の姿を具体的に思い描くことができます。古代大宰府の歴史に触れながら、旅の一日を始めましょう。続いては、歩いておよそ3分、大宰府政庁跡へ向かいましょう。";
@@ -58,9 +62,9 @@ const SEICHOATO_MEMO =
 const KAIDANIN_MEMO =
   "大宰府政庁跡から歩いておよそ11分、戒壇院に着きます。天平勝宝6年(754)に来日した鑑真の進言により、天平宝字5年(761)に観世音寺の一角に設けられた、僧が戒律を受けるための施設です。奈良の東大寺、栃木の下野薬師寺とあわせて「天下三戒壇」の一つに数えられ、九州における仏教の中心地としての役割を担いました。静かに、敬意をもってお参りください。続いては、歩いておよそ3分、観世音寺へ向かいましょう。";
 const KANZEONJI_MEMO =
-  "戒壇院から歩いておよそ3分、観世音寺に着きます。天智天皇が母・斉明天皇の追善のために発願し、奈良時代に完成したと伝えられる古刹です。日本最古とされる梵鐘は国宝に指定されており、現在は九州国立博物館に寄託されています。かつては九州を代表する大寺院として栄え、今もその礎石などから当時の壮大さをしのぶことができます。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。続いては、路線バスでおよそ12分、太宰府天満宮参道へ向かいましょう。";
+  "戒壇院から歩いておよそ3分、観世音寺に着きます。天智天皇が母・斉明天皇の追善のために発願し、奈良時代に完成したと伝えられる古刹です。日本最古とされる梵鐘は国宝に指定されており、現在は九州国立博物館に寄託されています。かつては九州を代表する大寺院として栄え、今もその礎石などから当時の壮大さをしのぶことができます。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。続いては、歩いておよそ23分、太宰府天満宮参道へ向かいましょう。";
 const SANDO_MEMO =
-  "観世音寺からバスでおよそ12分、太宰府天満宮参道に着きます。天満宮の表参道には土産物店や飲食店が軒を連ね、中でも名物の梅ヶ枝餅は、太宰府ならではの味として親しまれています。梅ヶ枝餅の由来には諸説ありますが、左遷され軟禁同然の暮らしを強いられていた道真公を気の毒に思った近所の老婆が、好物だった餅を梅の枝に刺して差し入れたという言い伝えが広く知られています。焼きたての梅ヶ枝餅を買い求めるのも、太宰府ならではの旅の楽しみです。参道には食事のできる店が並んでいるので、ここで昼食にしましょう。静かに、敬意をもって過ごしましょう。続いては、歩いておよそ6分、太宰府天満宮へ向かいましょう。";
+  "観世音寺から歩いておよそ23分、太宰府天満宮参道に着きます。天満宮の表参道には土産物店や飲食店が軒を連ね、中でも名物の梅ヶ枝餅は、太宰府ならではの味として親しまれています。梅ヶ枝餅の由来には諸説ありますが、左遷され軟禁同然の暮らしを強いられていた道真公を気の毒に思った近所の老婆が、好物だった餅を梅の枝に刺して差し入れたという言い伝えが広く知られています。焼きたての梅ヶ枝餅を買い求めるのも、太宰府ならではの旅の楽しみです。参道には食事のできる店が並んでいるので、ここで昼食にしましょう。静かに、敬意をもって過ごしましょう。続いては、歩いておよそ6分、太宰府天満宮へ向かいましょう。";
 
 async function main() {
   const itin = await prisma.itinerary.findUnique({ where: { id: ITINERARY_ID }, select: { description: true } });
@@ -82,7 +86,19 @@ async function main() {
   const kaidaninSpot = day.spots[2];
   const seichoatoSpot = day.spots[3];
   const sandoSpot = day.spots[4];
-  const afterSando = day.spots.slice(5); // 天満宮・博物館・竈門神社は無変更
+  const afterSando = day.spots.slice(5); // 天満宮(5)・博物館(6)・竈門神社(7)
+  const tenmanguSpot2 = afterSando[0];
+  const hakubutsukanSpot2 = afterSando[1];
+  const TENMANGU_LEG_OLD = "続いては、歩いておよそ6分、九州国立博物館へ向かいましょう。";
+  const TENMANGU_LEG_NEW = "続いては、歩いておよそ13分、九州国立博物館へ向かいましょう。";
+  const HAKU_LEG_OLD = "太宰府天満宮から歩いておよそ6分、九州国立博物館に着きます。";
+  const HAKU_LEG_NEW = "太宰府天満宮から歩いておよそ13分、九州国立博物館に着きます。";
+  const tenmanguMemoOld = tenmanguSpot2.memo ?? "";
+  const hakubutsukanMemoOld = hakubutsukanSpot2.memo ?? "";
+  if (!tenmanguMemoOld.includes(TENMANGU_LEG_OLD)) throw new Error("天満宮メモの一致確認に失敗(leg6分の一文がありません)");
+  if (!hakubutsukanMemoOld.includes(HAKU_LEG_OLD)) throw new Error("博物館メモの一致確認に失敗(leg6分の一文がありません)");
+  const tenmanguMemoNew = tenmanguMemoOld.replace(TENMANGU_LEG_OLD, TENMANGU_LEG_NEW);
+  const hakubutsukanMemoNew = hakubutsukanMemoOld.replace(HAKU_LEG_OLD, HAKU_LEG_NEW);
 
   type Plan = { name: string; id?: string; h: number; m: number; stay: number; legMin: number; memo?: string };
   const PLAN: Plan[] = [
@@ -90,7 +106,7 @@ async function main() {
     { name: seichoatoSpot.name, id: seichoatoSpot.id, h: 9, m: 54, stay: 35, legMin: 3, memo: SEICHOATO_MEMO },
     { name: kaidaninSpot.name, id: kaidaninSpot.id, h: 10, m: 40, stay: 28, legMin: 11, memo: KAIDANIN_MEMO },
     { name: kanzeonjiSpot.name, id: kanzeonjiSpot.id, h: 11, m: 11, stay: 40, legMin: 3, memo: KANZEONJI_MEMO },
-    { name: sandoSpot.name, id: sandoSpot.id, h: 12, m: 3, stay: 50, legMin: 12, memo: SANDO_MEMO },
+    { name: sandoSpot.name, id: sandoSpot.id, h: 12, m: 14, stay: 50, legMin: 23, memo: SANDO_MEMO },
   ];
 
   console.log("\n=== 直したあとの並び(#1〜#5) ===");
@@ -102,17 +118,18 @@ async function main() {
     );
     prevEnd = st + p.stay;
   }
-  // #6以降(天満宮・博物館・竈門神社)は無変更。参道の終了(prevEnd)がもとの終了(12:14+50=13:04)と
-  // 同じかだけ検算する
-  // 参道の終了がもとの13:04より早まった分(delta)は、#6以降もlegs/stayが無変更なら
-  // そのままvisitTimeに伝播する
+  // #6以降(天満宮・博物館・竈門神社)。参道の終了(prevEnd)がもとの終了(12:14+50=13:04)と同じかを
+  // 検算したうえで、天満宮→博物館のleg(内容確認1の指摘で6→13分に修正、修正2回目)の分を
+  // 博物館以降に追加で加える
   const delta = prevEnd - (13 * 60 + 4);
   console.log(`参道終了: ${String(Math.floor(prevEnd / 60)).padStart(2, "0")}:${String(prevEnd % 60).padStart(2, "0")} (もとの参道終了13:04との差=${delta}分。#6以降のvisitTimeに同じだけ加える)`);
   const shiftMin = (d: Date, min: number) => {
     const total = d.getUTCHours() * 60 + d.getUTCMinutes() + min;
     return new Date(Date.UTC(1970, 0, 1, Math.floor(total / 60), total % 60));
   };
-  const afterSandoShifted = afterSando.map((s) => ({ id: s.id, name: s.name, newTime: shiftMin(s.visitTime!, delta) }));
+  // afterSando[0]=天満宮(delta分のみ), [1]=博物館([delta+7]分、leg6→13), [2]=竈門神社([delta+7]分、leg不変)
+  const EXTRA_SHIFT = [0, 7, 7];
+  const afterSandoShifted = afterSando.map((s, i) => ({ id: s.id, name: s.name, newTime: shiftMin(s.visitTime!, delta + EXTRA_SHIFT[i]) }));
   console.log("検算(#6以降):");
   for (const s of afterSandoShifted) {
     const orig = afterSando.find((o) => o.id === s.id)!;
@@ -125,6 +142,8 @@ async function main() {
 
   console.log("\n=== 直したメモ ===");
   for (const p of PLAN) console.log(`■ ${p.name}\n${p.memo}\n`);
+  console.log(`■ ${tenmanguSpot2.name}(leg6→13の一文だけ差し替え)\n${tenmanguMemoNew}\n`);
+  console.log(`■ ${hakubutsukanSpot2.name}(leg6→13の一文だけ差し替え)\n${hakubutsukanMemoNew}\n`);
   console.log(`■ description\n${NEW_DESC}\n`);
 
   for (const w of ["おすすめ", "よいでしょう"]) {
@@ -184,12 +203,16 @@ async function main() {
           {
             id: sandoSpot.id,
             data: {
-              visitTime: new Date(Date.UTC(1970, 0, 1, 12, 3)),
+              visitTime: new Date(Date.UTC(1970, 0, 1, 12, 14)),
               memo: SANDO_MEMO,
-              transitLegs: { deleteMany: {}, create: [{ orderNo: 1, transitMode: "bus", transitDurationMin: 12, transitLine: null }] },
+              transitLegs: { deleteMany: {}, create: [{ orderNo: 1, transitMode: "walk", transitDurationMin: 23, transitLine: null }] },
             },
           },
-          ...afterSandoShifted.map((s) => ({ id: s.id, data: { visitTime: s.newTime } })),
+          ...afterSandoShifted.map((s, i) => {
+            if (i === 0) return { id: s.id, data: { visitTime: s.newTime, memo: tenmanguMemoNew } };
+            if (i === 1) return { id: s.id, data: { visitTime: s.newTime, memo: hakubutsukanMemoNew, transitLegs: { deleteMany: {}, create: [{ orderNo: 1, transitMode: "walk", transitDurationMin: 13, transitLine: null }] } } };
+            return { id: s.id, data: { visitTime: s.newTime } };
+          }),
         ] as never,
         { tx, remove: [komyozenjiSpot.id] }
       );

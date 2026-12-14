@@ -28,6 +28,14 @@
  *     菅公歴史館の博多人形の話)ため削除。「楼門近く」も出典が確かめられないため「境内にある」に。
  *     「展示替えのたびに」は公式の「企画展示を行っています」に合わせた言い方にした
  *
+ * 2026-12-14 内容確認1の指摘を反映(修正2回目、routed-footで測り直し): この日は直す日なので、
+ *   もとのまま残る区間もあわせて直した。
+ *   - 政庁跡→観世音寺: 10分→12分(678秒)
+ *   - 観世音寺→戒壇院: 5分→3分(126秒)
+ *   - 戒壇院→参道: 23分→24分(1402秒)
+ *   差し引き+1分で、参道12:28→12:29、天満宮13:34→13:35、宝物殿14:42→14:43、
+ *   博物館15:26→15:27、最終出発16:36→16:37(中の日の決まり16:30〜17:00の内)。
+ *
  * 使い方(admin-site): npm run prod -- npx tsx prisma/fix-komyozenji-ba8c13f1.ts [--commit]
  */
 import { prisma } from "../src/lib/prisma";
@@ -65,9 +73,9 @@ const MEMO: Record<string, string> = {
 
 type Plan = { id: string; h: number; m: number; stay: number; legs: Leg[] }[];
 const DAY2_TAIL: Plan = [
-  { id: TENMANGU, h: 13, m: 34, stay: 60, legs: [{ mode: "walk", min: 6 }] },
-  { id: HOMOTSUDEN, h: 14, m: 42, stay: 35, legs: [{ mode: "walk", min: 8 }] },
-  { id: HAKUBUTSUKAN, h: 15, m: 26, stay: 70, legs: [{ mode: "walk", min: 9 }] },
+  { id: TENMANGU, h: 13, m: 35, stay: 60, legs: [{ mode: "walk", min: 6 }] },
+  { id: HOMOTSUDEN, h: 14, m: 43, stay: 35, legs: [{ mode: "walk", min: 8 }] },
+  { id: HAKUBUTSUKAN, h: 15, m: 27, stay: 70, legs: [{ mode: "walk", min: 9 }] },
 ];
 
 async function main() {
@@ -86,13 +94,25 @@ async function main() {
     console.log(`[orderNo=${s.orderNo}] ${s.name}  visitTime=${hm(s.visitTime)} stay=${s.stayDurationMin} legs=${s.transitLegs.map((l) => l.transitMode + l.transitDurationMin).join("+") || "-"}`);
   }
 
-  const head = day.spots.slice(0, 5); // 水城跡〜参道(そのまま)
+  const head = day.spots.slice(0, 5); // 水城跡(0)・政庁跡(1)・観世音寺(2)・戒壇院(3)・参道(4)
   const komyozenjiSpot = byPm.get("658ff522-5061-42f0-a81a-2b50ec01db86")!;
   const tenmanguSpot = byPm.get(TENMANGU)!;
   const hakubutsukanSpot = byPm.get(HAKUBUTSUKAN)!;
 
+  // 内容確認1の指摘(修正2回目): 政庁跡→観世音寺(10→12)・観世音寺→戒壇院(5→3)・戒壇院→参道(23→24)を測り直して反映
+  const HEAD_FIX: Record<number, { h: number; m: number; stay: number; leg: number }> = {
+    2: { h: 11, m: 2, stay: 40, leg: 12 },
+    3: { h: 11, m: 45, stay: 20, leg: 3 },
+    4: { h: 12, m: 29, stay: 60, leg: 24 },
+  };
+  console.log("\n=== 直したあとの並び(#3〜#5、測り直し分) ===");
+  for (const [idxStr, f] of Object.entries(HEAD_FIX)) {
+    const idx = Number(idxStr);
+    console.log(`[orderNo=${head[idx].orderNo}] ${head[idx].name} ${hm(head[idx].visitTime)}→${String(f.h).padStart(2, "0")}:${String(f.m).padStart(2, "0")} leg${head[idx].transitLegs[0]?.transitDurationMin}→${f.leg}`);
+  }
+
   console.log("\n=== 直したあとの並び(#6以降) ===");
-  let prevEnd = head[4].visitTime ? head[4].visitTime.getUTCHours() * 60 + head[4].visitTime.getUTCMinutes() + head[4].stayDurationMin! : -1;
+  let prevEnd = HEAD_FIX[4].h * 60 + HEAD_FIX[4].m + HEAD_FIX[4].stay;
   for (const p of DAY2_TAIL) {
     const st = p.h * 60 + p.m;
     const legMin = p.legs.reduce((a, l) => a + l.min, 0);
@@ -122,7 +142,18 @@ async function main() {
   }
 
   const items = [
-    ...head.map((s) => ({ id: s.id, data: {} })),
+    ...head.map((s, idx) => {
+      const f = HEAD_FIX[idx];
+      if (!f) return { id: s.id, data: {} };
+      return {
+        id: s.id,
+        data: {
+          visitTime: t(f.h, f.m),
+          stayDurationMin: f.stay,
+          transitLegs: { deleteMany: {}, create: legsCreate([{ mode: "walk", min: f.leg }]) },
+        },
+      };
+    }),
     ...DAY2_TAIL.map((p) => {
       if (p.id === HOMOTSUDEN) {
         return {

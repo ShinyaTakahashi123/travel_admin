@@ -36,6 +36,20 @@
  *   - 坂本八幡宮の祈りの一文を、今の決まりの形「今も祈りが続く場所ですので、静かに、敬意を
  *     もってお参りしましょう。」にそろえた(企画運営の指示、触るメモだけ)
  *
+ * 2026-12-14 企画運営の判断: 説明文の「縁結びで人気の竈門神社」は、題名ではなく説明文なので
+ *   「縁結び」は残してよいが、「人気の」は評価の言い方のため、#1竈門神社のメモで使っている
+ *   出典に沿った言い方「縁結びの神様として知られる竈門神社」に差し替えた。
+ *
+ * 2026-12-14 内容確認1の指摘を反映(修正2回目、routed-car/routed-footで測り直し): この日は
+ *   直す日なので、もとのまま残る区間もあわせて直した。
+ *   - 坂本八幡宮→政庁跡: 8分→6分(321秒)
+ *   - 政庁跡→戒壇院: 7分→11分(631秒)
+ *   結果、政庁跡15:03(もとのまま)→戒壇院15:44(+4分)→観世音寺16:07(+4分)→16:47終了
+ *   (日帰りの決まり16:30〜17:00の内)。
+ *
+ * 2026-12-14 内容確認1の「できれば」の指摘を反映: 坂本八幡宮メモで「静か」が2回続いていたため、
+ *   前の一文を「氏神様として親しまれる神社です。」に変えてつながりをよくした。
+ *
  * 使い方(admin-site): npm run prod -- npx tsx prisma/fix-komyozenji-3bf609b2.ts [--commit]
  */
 import { prisma } from "../src/lib/prisma";
@@ -53,13 +67,13 @@ const NEW_TITLE = "竈門神社と天満宮参道、太宰府の祈りと史跡�
 const OLD_DESC =
   "定番の天満宮参拝に加えて、縁結びで人気の竈門神社や、苔むした庭が美しい光明禅寺など、静かな太宰府の魅力を発見する日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
 const NEW_DESC =
-  "定番の天満宮参拝に加えて、縁結びで人気の竈門神社や、梅ヶ枝餅を焼く店が並ぶ天満宮参道など、太宰府ならではの魅力を巡る日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
+  "定番の天満宮参拝に加えて、縁結びの神様として知られる竈門神社や、梅ヶ枝餅を焼く店が並ぶ天満宮参道など、太宰府ならではの魅力を巡る日帰りプランです。九州国立博物館や、大宰府政庁跡・戒壇院・観世音寺など、古代大宰府の史跡もあわせてめぐります。";
 
 const SANDO_MEMO =
   "九州国立博物館からは徒歩9分ほどです。太宰府天満宮の表参道には、名物の梅ヶ枝餅を扱う店をはじめ、土産物店や飲食店が軒を連ねています。左遷された道真公を気の毒に思った近くに住むおばあさんが、好物の餅を梅の枝につけて差し入れたことに由来すると伝えられており、梅ヶ枝餅の名の由来のひとつとして知られています。参道の店で昼食をとりましょう。買い物や食事を楽しみながら、太宰府らしい賑わいを味わいましょう。";
 const SAKAMOTO_MEMO_OPEN = "太宰府天満宮参道からは車でおよそ13分です。";
-const SAKAMOTO_PRAYER_OLD = "静かな神社です。静かに、敬意をもってお参りしましょう。";
-const SAKAMOTO_PRAYER_NEW = "静かな神社です。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。";
+const SAKAMOTO_PRAYER_OLD = "今も地域の氏神様として親しまれる、静かな神社です。静かに、敬意をもってお参りしましょう。";
+const SAKAMOTO_PRAYER_NEW = "今も地域の氏神様として親しまれる神社です。今も祈りが続く場所ですので、静かに、敬意をもってお参りしましょう。";
 
 async function main() {
   const itin = await prisma.itinerary.findUnique({ where: { id: ITINERARY_ID }, select: { title: true, description: true } });
@@ -88,16 +102,11 @@ async function main() {
 
   const komyozenjiSpot = day.spots[3];
   const sakamotoSpot = day.spots[4];
-  const after = day.spots.slice(5); // #6〜#8(政庁跡・戒壇院・観世音寺)
+  const after = day.spots.slice(5); // #6政庁跡・#7戒壇院・#8観世音寺
 
-  const shiftMin = (d: Date, min: number) => {
-    const total = d.getUTCHours() * 60 + d.getUTCMinutes() + min;
-    return new Date(Date.UTC(1970, 0, 1, Math.floor(total / 60), total % 60));
-  };
   const sakamotoOld = sakamotoSpot.visitTime!; // 14:30
   const sakamotoNew = new Date(Date.UTC(1970, 0, 1, 14, 32));
-  const deltaMin = (sakamotoNew.getUTCHours() * 60 + sakamotoNew.getUTCMinutes()) - (sakamotoOld.getUTCHours() * 60 + sakamotoOld.getUTCMinutes());
-  console.log(`\n坂本八幡宮: ${sakamotoOld.toISOString().slice(11, 16)} → ${sakamotoNew.toISOString().slice(11, 16)} (差${deltaMin}分、#6以降へ伝播)`);
+  console.log(`\n坂本八幡宮: ${sakamotoOld.toISOString().slice(11, 16)} → ${sakamotoNew.toISOString().slice(11, 16)}`);
 
   const sakamotoFullMemoOld = sakamotoSpot.memo ?? "";
   if (!sakamotoFullMemoOld.startsWith("光明禅寺からは車で移動します。")) throw new Error("坂本八幡宮memoの書き出しが想定と違います: " + sakamotoFullMemoOld.slice(0, 30));
@@ -105,15 +114,35 @@ async function main() {
   const sakamotoBody = sakamotoFullMemoOld.slice("光明禅寺からは車で移動します。".length).replace(SAKAMOTO_PRAYER_OLD, SAKAMOTO_PRAYER_NEW);
   const sakamotoFullMemoNew = SAKAMOTO_MEMO_OPEN + sakamotoBody;
 
-  const afterShifted = after.map((s) => ({ id: s.id, data: { visitTime: shiftMin(s.visitTime!, deltaMin) } }));
+  // 内容確認1の指摘(修正2回目): 坂本八幡宮→政庁跡8→6分、政庁跡→戒壇院7→11分で測り直し
+  const seichoatoSpot = after[0];
+  const kaidaninSpot = after[1];
+  const kanzeonjiSpot = after[2];
+  const seichoatoNew = new Date(Date.UTC(1970, 0, 1, 15, 3));
+  const kaidaninNew = new Date(Date.UTC(1970, 0, 1, 15, 44));
+  const kanzeonjiNew = new Date(Date.UTC(1970, 0, 1, 16, 7));
+  const SEICHOATO_LEG_OLD = "坂本八幡宮からは徒歩8分ほどです。";
+  const SEICHOATO_LEG_NEW = "坂本八幡宮からは徒歩6分ほどです。";
+  const KAIDANIN_LEG_OLD = "大宰府政庁跡からは徒歩7分ほどです。";
+  const KAIDANIN_LEG_NEW = "大宰府政庁跡からは徒歩11分ほどです。";
+  const seichoatoMemoOld = seichoatoSpot.memo ?? "";
+  const kaidaninMemoOld = kaidaninSpot.memo ?? "";
+  if (!seichoatoMemoOld.startsWith(SEICHOATO_LEG_OLD)) throw new Error("政庁跡memoの書き出しが想定と違います: " + seichoatoMemoOld.slice(0, 30));
+  if (!kaidaninMemoOld.startsWith(KAIDANIN_LEG_OLD)) throw new Error("戒壇院memoの書き出しが想定と違います: " + kaidaninMemoOld.slice(0, 30));
+  const seichoatoMemoNew = SEICHOATO_LEG_NEW + seichoatoMemoOld.slice(SEICHOATO_LEG_OLD.length);
+  const kaidaninMemoNew = KAIDANIN_LEG_NEW + kaidaninMemoOld.slice(KAIDANIN_LEG_OLD.length);
   console.log("検算(#6以降):");
-  for (let i = 0; i < after.length; i++) console.log(`  ${after[i].name}: ${after[i].visitTime?.toISOString().slice(11, 16)} → ${afterShifted[i].data.visitTime.toISOString().slice(11, 16)}`);
-  const lastEnd = afterShifted[afterShifted.length - 1].data.visitTime.getUTCHours() * 60 + afterShifted[afterShifted.length - 1].data.visitTime.getUTCMinutes() + after[after.length - 1].stayDurationMin!;
+  console.log(`  ${seichoatoSpot.name}: ${seichoatoSpot.visitTime?.toISOString().slice(11, 16)} → 15:03 (leg8→6)`);
+  console.log(`  ${kaidaninSpot.name}: ${kaidaninSpot.visitTime?.toISOString().slice(11, 16)} → 15:44 (leg7→11)`);
+  console.log(`  ${kanzeonjiSpot.name}: ${kanzeonjiSpot.visitTime?.toISOString().slice(11, 16)} → 16:07`);
+  const lastEnd = 16 * 60 + 7 + kanzeonjiSpot.stayDurationMin!;
   console.log(`最終出発: ${String(Math.floor(lastEnd / 60)).padStart(2, "0")}:${String(lastEnd % 60).padStart(2, "0")} (日帰りの決まり16:30〜17:00)`);
 
   console.log("\n=== 直したメモ ===");
   console.log(`■ 太宰府天満宮参道(新規)\n${SANDO_MEMO}\n`);
   console.log(`■ 坂本八幡宮(opening差し替え・祈りの一文を決まりの形に)\n${sakamotoFullMemoNew}\n`);
+  console.log(`■ ${seichoatoSpot.name}(leg8→6の一文だけ差し替え)\n${seichoatoMemoNew}\n`);
+  console.log(`■ ${kaidaninSpot.name}(leg7→11の一文だけ差し替え)\n${kaidaninMemoNew}\n`);
   console.log(`■ title\n${NEW_TITLE}\n`);
   console.log(`■ description\n${NEW_DESC}\n`);
 
@@ -155,7 +184,15 @@ async function main() {
               transitLegs: { deleteMany: {}, create: [{ orderNo: 1, transitMode: "car", transitDurationMin: 13, transitLine: null }] },
             },
           },
-          ...afterShifted,
+          {
+            id: seichoatoSpot.id,
+            data: { visitTime: seichoatoNew, memo: seichoatoMemoNew, transitLegs: { deleteMany: {}, create: [{ orderNo: 1, transitMode: "walk", transitDurationMin: 6, transitLine: null }] } },
+          },
+          {
+            id: kaidaninSpot.id,
+            data: { visitTime: kaidaninNew, memo: kaidaninMemoNew, transitLegs: { deleteMany: {}, create: [{ orderNo: 1, transitMode: "walk", transitDurationMin: 11, transitLine: null }] } },
+          },
+          { id: kanzeonjiSpot.id, data: { visitTime: kanzeonjiNew } },
         ] as never,
         { tx, remove: [komyozenjiSpot.id] }
       );
