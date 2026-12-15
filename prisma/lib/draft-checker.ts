@@ -196,14 +196,14 @@ type DayFrame = { label: string; arrival: [number, number]; departure: [number, 
 
 function dayFrame(dayIndex: number, totalDays: number, nights: number): DayFrame {
   const dayNumber = dayIndex + 1;
-  if (nights === 0) return { label: "日帰り", arrival: [8 * 60 + 30, 9 * 60 + 30], departure: [16 * 60 + 30, 17 * 60], minSpots: 4 };
-  if (dayNumber === 1) return { label: "泊まりの初日", arrival: [10 * 60 + 45, 11 * 60 + 45], departure: [16 * 60 + 30, 17 * 60], minSpots: 3 };
+  if (nights === 0) return { label: "日帰り", arrival: [8 * 60 + 30, 9 * 60 + 30], departure: [15 * 60, 17 * 60], minSpots: 4 };
+  if (dayNumber === 1) return { label: "泊まりの初日", arrival: [10 * 60 + 45, 11 * 60 + 45], departure: [15 * 60, 17 * 60], minSpots: 3 };
   const isLastDay = dayNumber === totalDays;
   if (isLastDay) {
-    if (nights === 1) return { label: "1泊2日の最終日", arrival: [8 * 60 + 30, 9 * 60 + 30], departure: [16 * 60 + 30, 17 * 60], minSpots: 4 };
+    if (nights === 1) return { label: "1泊2日の最終日", arrival: [8 * 60 + 30, 9 * 60 + 30], departure: [15 * 60, 17 * 60], minSpots: 4 };
     return { label: "2泊以上の最終日", arrival: [8 * 60 + 30, 9 * 60 + 30], departure: [14 * 60 + 30, 15 * 60], minSpots: 3 };
   }
-  return { label: "泊まりの中の日", arrival: [8 * 60 + 30, 9 * 60 + 30], departure: [16 * 60 + 30, 17 * 60], minSpots: 4 };
+  return { label: "泊まりの中の日", arrival: [8 * 60 + 30, 9 * 60 + 30], departure: [15 * 60, 17 * 60], minSpots: 4 };
 }
 
 function hasMark(spot: DraftSpot, ...marks: Mark[]): boolean {
