@@ -46,6 +46,20 @@ export function dateKeyToDateOnly(dateKey: string): Date {
   return new Date(`${dateKey}T00:00:00.000Z`);
 }
 
+// 申請(from)から今(to)までの経過営業日数(土日を除く。日本時間基準)。
+// 審査の待ち時間の目安(docs/specs/20261215-planner-growth-step1.md 2節)に使う
+export function businessDaysElapsed(from: Date, to: Date = new Date()): number {
+  const cursor = dateKeyToDateOnly(toJstDateKey(from));
+  const end = dateKeyToDateOnly(toJstDateKey(to));
+  let count = 0;
+  while (cursor.getTime() < end.getTime()) {
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+    const day = cursor.getUTCDay();
+    if (day !== 0 && day !== 6) count++;
+  }
+  return count;
+}
+
 export function formatNights(nights: number): string {
   if (nights <= 0) return "日帰り";
   return `${nights}泊${nights + 1}日`;

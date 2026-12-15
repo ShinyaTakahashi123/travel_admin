@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { formatDate, ITINERARY_STATUS_LABEL } from "@/lib/format";
+import { formatDate, businessDaysElapsed, ITINERARY_STATUS_LABEL } from "@/lib/format";
+
+// 審査の目安(1〜2営業日)を超えたら目立たせるしきい値
+const PENDING_REVIEW_WARN_BUSINESS_DAYS = 2;
 import { buildPageInfo, ADMIN_PAGE_SIZE } from "@/lib/pagination";
 import { Pagination } from "@/components/ui/pagination";
 
@@ -117,6 +120,11 @@ export default async function ItineraryManagementPage({
             {itineraries.map((item) => {
               const meta = ITINERARY_STATUS_LABEL[item.status];
               const isPending = item.status === "pending";
+              const elapsedBusinessDays = isPending
+                ? businessDaysElapsed(item.submittedAt ?? item.updatedAt)
+                : null;
+              const isOverdue =
+                elapsedBusinessDays !== null && elapsedBusinessDays > PENDING_REVIEW_WARN_BUSINESS_DAYS;
               return (
                 <tr key={item.id} className={`border-t border-muted ${isPending ? "bg-amber-50" : ""}`}>
                   <td className="text-base px-3.5 py-3">T-{item.id.slice(0, 4).toUpperCase()}</td>
@@ -124,11 +132,22 @@ export default async function ItineraryManagementPage({
                   <td className="text-base px-3.5 py-3">{item.plannerAccount.name}</td>
                   <td className="text-base px-3.5 py-3">{item.areas[0]?.area.name ?? "—"}</td>
                   <td className="text-base px-3.5 py-3">
-                    {isPending
-                      ? `申請 ${formatDate(item.submittedAt ?? item.updatedAt)}`
-                      : item.reviewedAt
-                        ? formatDate(item.reviewedAt)
-                        : "—"}
+                    {isPending ? (
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span>申請 {formatDate(item.submittedAt ?? item.updatedAt)}</span>
+                        <span
+                          className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+                            isOverdue ? "bg-red-100 text-red-600" : "bg-muted text-muted-foreground"
+                          }`}
+                        >
+                          営業日{elapsedBusinessDays}日経過
+                        </span>
+                      </div>
+                    ) : item.reviewedAt ? (
+                      formatDate(item.reviewedAt)
+                    ) : (
+                      "—"
+                    )}
                   </td>
                   <td className="text-base px-3.5 py-3">{item.viewCount.toLocaleString()}</td>
                   <td className="px-3.5 py-3">
