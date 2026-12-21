@@ -7,11 +7,16 @@
  * 公開(publish)のときは、公開した日時(publishedAt)もあわせて記録する。取り下げ
  * (unpublish)のときはpublishedAtを変えずに残す(いつ最初に公開したかが分かるように)。
  *
+ * 公開(publish)の前に、台帳が慰霊の場所・閉館休業移転・除く印のいずれかになっていないか、
+ * 本文の形(validateArticleSections)が今も正しいかを確かめる(セキュリティ2026-12-22
+ * 追加指摘2。register-spot-articles.tsの登録時チェックと同じ考え方)
+ *
  * 実行方法:
  *   確認モード: npx tsx prisma/publish-spot-article.ts <記事のID> <publish|unpublish|pending>
  *   登録     : 上のコマンドに --commit を付ける
  */
 import { prisma } from "../src/lib/prisma";
+import { validateArticleSections } from "./lib/spot-article-schema";
 
 const COMMIT = process.argv.includes("--commit");
 const args = process.argv.slice(2).filter((a) => a !== "--commit");
@@ -40,9 +45,36 @@ async function main() {
 
   const article = await prisma.placeMasterArticle.findUnique({
     where: { id: articleId },
-    select: { id: true, title: true, status: true, publishedAt: true, placeMaster: { select: { name: true } } },
+    select: {
+      id: true,
+      title: true,
+      status: true,
+      publishedAt: true,
+      sections: true,
+      placeMaster: {
+        select: { name: true, isMemorial: true, closedStatus: true, spotListExcludedReason: true },
+      },
+    },
   });
   if (!article) throw new Error(`記事が見つかりません: ${articleId}`);
+
+  if (actionArg === "publish") {
+    if (article.placeMaster.isMemorial) {
+      throw new Error(`慰霊の場所の記事は公開できません: ${article.placeMaster.name}`);
+    }
+    if (article.placeMaster.closedStatus) {
+      throw new Error(
+        `閉館・休業・移転の印(${article.placeMaster.closedStatus})が付いています: ${article.placeMaster.name}`
+      );
+    }
+    if (article.placeMaster.spotListExcludedReason) {
+      throw new Error(
+        `除く印(${article.placeMaster.spotListExcludedReason})が付いています: ${article.placeMaster.name}`
+      );
+    }
+    // 登録時のバリデーションが今も通ることを確かめる(本文がその後直接いじられていないか)
+    validateArticleSections(article.sections);
+  }
 
   const newStatus = statusFor(actionArg);
   console.log(
