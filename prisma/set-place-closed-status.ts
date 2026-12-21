@@ -46,9 +46,11 @@ async function main() {
     return;
   }
 
+  // 印を外す(clear)ときも、確かめた日は残す(いつ確認して外したかが分かるように。
+  // 企画運営2026-12-22指摘)
   await prisma.placeMaster.update({
     where: { id: placeMasterId },
-    data: { closedStatus: newStatus, closedStatusCheckedAt: newStatus ? new Date() : null },
+    data: { closedStatus: newStatus, closedStatusCheckedAt: new Date() },
   });
   console.log(`[登録] ${place.name}: closedStatus = ${newStatus ?? "なし"}`);
 }
