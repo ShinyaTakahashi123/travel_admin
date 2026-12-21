@@ -111,9 +111,38 @@ model PlaceMaster {
   prefectureArea Area?              @relation("PlaceMasterPrefecture", fields: [prefectureAreaId], references: [id])
   aliases        PlaceMasterAlias[]
   spots          Spot[]
+  article        PlaceMasterArticle?
 
   @@index([prefectureAreaId])
   @@map("place_master")
+}
+
+// スポットの記事(docs/specs/20261221-spot-list-b.md。試作=開発用DBだけ、本番マイグレーション
+// なし)。PlaceMaster 1件につき0〜1件(1対1、placeMasterIdにユニーク制約)。
+// 本文はHTMLをそのまま持たず、見出し・段落・出典だけの決まった形(sections)をJsonで持つ。
+// 読み書きの両方で、この形を関数(validatePlaceMasterArticleSections等)で必ず確かめる
+// (セキュリティ2026-12-21指摘1: dangerouslySetInnerHTML・Markdown変換は使わず、画面には
+// Reactの文字としてそのまま出す。未知の項目・長すぎる文字・制御文字・向きを変える記号は止める)
+model PlaceMasterArticle {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  placeMasterId String    @unique @map("place_master_id") @db.Uuid
+  title         String
+  leadText      String    @map("lead_text")
+  // [{ heading: string, paragraphs: string[], sources: [{ url: string, seenAt: "YYYY-MM-DD", siteName: string }] }]
+  // の配列(JSON)。urlはhttps:のみ(セキュリティ指摘2)。本文中にリンクは作らない
+  sections      Json
+  // 開業した年月("YYYY-MM"。法務2026-12-21確認(a)。「新しくできた所」の絞り込み・バッジに使う。
+  // 開業から1年を過ぎたら自動で対象から外す(サーバー側で判定、保存はしない)
+  openedAt      String?   @map("opened_at")
+  status        String    @default("draft") // "draft" | "pending" | "published"
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  placeMaster PlaceMaster @relation(fields: [placeMasterId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@map("place_master_article")
 }
 
 // 台帳の別名(例: 金閣寺／鹿苑寺)。名前で見つからないときに、別名でも検索できるようにする
