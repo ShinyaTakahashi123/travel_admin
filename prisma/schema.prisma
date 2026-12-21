@@ -105,6 +105,13 @@ model PlaceMaster {
   // 台帳の写真(上のphotoUrl)を、スポットごとのページで使ってよいか8章の決まりで
   // 確かめた日(制作が確認・法務2が✅)。nullのときは写真を出さない
   photoCheckedAt   DateTime? @map("photo_checked_at") @db.Date
+  // 閉館・休業・移転の印(案B試作。docs/specs/20261221-spot-list-b.md。開発用DBだけ、
+  // 本番マイグレーションは本番に出すと決めたときにユーザー了承のうえ行う)。
+  // null | "closed"(閉館) | "suspended"(休業中) | "moved"(移転)。印があれば、理由を
+  // 分けずにほかの除外(慰霊など)と同じ404にする(企画運営2026-12-22指摘)
+  closedStatus        String?   @map("closed_status")
+  closedStatusCheckedAt DateTime? @map("closed_status_checked_at") @db.Date // 確かめた日
+
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
   updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz
 
