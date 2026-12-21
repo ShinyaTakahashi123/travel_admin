@@ -72,50 +72,58 @@ model Area {
 // 保ち続けるための行。紹介文(メモ)は持たない(プランナーの規約第7条・法務2026-09-28確認:
 // 公式しおりの紹介文を写すと、書いた人が分からなくなるため)
 model PlaceMaster {
-  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name             String
-  reading          String? // 読み(任意)
-  address          String?
-  lat              Decimal?  @db.Decimal(9, 6)
-  lng              Decimal?  @db.Decimal(9, 6)
-  prefectureAreaId String?   @map("prefecture_area_id") @db.Uuid // 都道府県レベルのArea.id
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                  String
+  reading               String? // 読み(任意)
+  address               String?
+  lat                   Decimal?  @db.Decimal(9, 6)
+  lng                   Decimal?  @db.Decimal(9, 6)
+  prefectureAreaId      String?   @map("prefecture_area_id") @db.Uuid // 都道府県レベルのArea.id
   // 種類。足あと地図のスタンプの種類と同じ一覧
   // (castle|temple|shrine|mountain|water|beach|onsen|museum|townscape|park|gourmet|craft|view|sake_brewery|other)
-  category         String?
-  isWideArea       Boolean   @default(false) @map("is_wide_area") // 広い場所か(足あと地図のチェックイン判定に使う)
-  isMemorial       Boolean   @default(false) @map("is_memorial") // 慰霊の場所か。管理者だけが変えられる(プランナーからは変えられない)
-  stayDurationMin  Int?      @map("stay_duration_min") // ふつうの滞在時間の目安(分)
-  websiteUrl       String?   @map("website_url") // 公式サイトのURL(任意。http/httpsのみ)
-  photoUrl         String?   @map("photo_url") // 自分の保存場所(Vercel Blob)のURLのみ(テーマの絵と同じ確かめ)
-  photoAuthor      String?   @map("photo_author")
-  photoLicense     String?   @map("photo_license") // パブリックドメイン・CC0・CC BY・CC BY-SAのみ(NC・NDは入れない。法務確認)
-  photoLicenseUrl  String?   @map("photo_license_url")
-  photoSourceUrl   String?   @map("photo_source_url")
+  category              String?
+  isWideArea            Boolean   @default(false) @map("is_wide_area") // 広い場所か(足あと地図のチェックイン判定に使う)
+  isMemorial            Boolean   @default(false) @map("is_memorial") // 慰霊の場所か。管理者だけが変えられる(プランナーからは変えられない)
+  stayDurationMin       Int?      @map("stay_duration_min") // ふつうの滞在時間の目安(分)
+  websiteUrl            String?   @map("website_url") // 公式サイトのURL(任意。http/httpsのみ)
+  photoUrl              String?   @map("photo_url") // 自分の保存場所(Vercel Blob)のURLのみ(テーマの絵と同じ確かめ)
+  photoAuthor           String?   @map("photo_author")
+  photoLicense          String?   @map("photo_license") // パブリックドメイン・CC0・CC BY・CC BY-SAのみ(NC・NDは入れない。法務確認)
+  photoLicenseUrl       String?   @map("photo_license_url")
+  photoSourceUrl        String?   @map("photo_source_url")
   // このデータの出どころ("ai_collected"|"user_submitted"。台帳をどう作ったか)
-  source           String
+  source                String
   // 位置(緯度経度)の出どころ("nominatim"|"gsi"|"manual"等。法務2026-09-28確認:
   // OpenStreetMap/Nominatim由来はODbLの出典表示が必要なため、地図の隅の表示に使う)
-  positionSource   String?   @map("position_source")
-  verifiedAt       DateTime? @map("verified_at") @db.Date // 最後に確かめた日
+  positionSource        String?   @map("position_source")
+  verifiedAt            DateTime? @map("verified_at") @db.Date // 最後に確かめた日
   // スポットごとのページ(/spot/[id])用の紹介文(100〜200字。しおりの中のメモ・説明文とは
   // 別の文。docs/specs/20261214-spot-pages.md)
-  introText        String?   @map("intro_text")
+  introText             String?   @map("intro_text")
   // 紹介文の事実を確かめた日(制作が出典つきで確認・法務2が✅)。これが入るまでページは出さない
-  introVerifiedAt  DateTime? @map("intro_verified_at") @db.Date
+  introVerifiedAt       DateTime? @map("intro_verified_at") @db.Date
   // 台帳の写真(上のphotoUrl)を、スポットごとのページで使ってよいか8章の決まりで
   // 確かめた日(制作が確認・法務2が✅)。nullのときは写真を出さない
-  photoCheckedAt   DateTime? @map("photo_checked_at") @db.Date
+  photoCheckedAt        DateTime? @map("photo_checked_at") @db.Date
   // 閉館・休業・移転の印(案B試作。docs/specs/20261221-spot-list-b.md。開発用DBだけ、
   // 本番マイグレーションは本番に出すと決めたときにユーザー了承のうえ行う)。
   // null | "closed"(閉館) | "suspended"(休業中) | "moved"(移転)。印があれば、理由を
   // 分けずにほかの除外(慰霊など)と同じ404にする(企画運営2026-12-22指摘)
-  closedStatus        String?   @map("closed_status")
+  closedStatus          String?   @map("closed_status")
   closedStatusCheckedAt DateTime? @map("closed_status_checked_at") @db.Date // 確かめた日
 
-  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  // スポット一覧(案B)の「名前だけ」の段・詳細画面から除く理由の印(企画運営2026-12-23指摘。
+  // 法務確認bce08aae・97db32b7の「1つの店の売り場を除く名前の一覧」を、名前の配列ではなく
+  // 台帳の列で持つ形に変更。制作のスクリプト(確認モード→--commit)で付け外しする。
+  // null | "single_shop"(1つの店の売り場) | "private"(一般の人が入れない所)。
+  // 印があれば、理由を分けずにほかの除外(閉館・慰霊など)と同じ404・非表示にする
+  spotListExcludedReason    String?   @map("spot_list_excluded_reason")
+  spotListExcludedCheckedAt DateTime? @map("spot_list_excluded_checked_at") @db.Date // 確かめた日
 
-  prefectureArea Area?              @relation("PlaceMasterPrefecture", fields: [prefectureAreaId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  prefectureArea Area?               @relation("PlaceMasterPrefecture", fields: [prefectureAreaId], references: [id])
   aliases        PlaceMasterAlias[]
   spots          Spot[]
   article        PlaceMasterArticle?

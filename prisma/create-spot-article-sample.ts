@@ -112,8 +112,14 @@ async function main() {
     const sections = validateArticleSections(s.sections);
     const openedAt = validateOpenedAt(s.openedAt ?? null);
 
-    const place = await prisma.placeMaster.findUnique({ where: { id: s.placeMasterId }, select: { id: true, name: true } });
+    const place = await prisma.placeMaster.findUnique({
+      where: { id: s.placeMasterId },
+      select: { id: true, name: true, isMemorial: true },
+    });
     if (!place) throw new Error(`placeMasterが見つかりません: ${s.placeMasterId} (${s.placeName})`);
+    // 本番に出す前の条件(セキュリティ2026-12-21 d.): 記事の登録スクリプトは、書き込む前に
+    // 慰霊の場所でないことを確かめる(慰霊の場所は記事・一覧のどちらにも出さない決まり)
+    if (place.isMemorial) throw new Error(`慰霊の場所には記事を登録できません: ${s.placeMasterId} (${place.name})`);
 
     const existing = await prisma.placeMasterArticle.findUnique({ where: { placeMasterId: s.placeMasterId } });
     if (existing) {
