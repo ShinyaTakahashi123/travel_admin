@@ -1,7 +1,7 @@
 /**
  * スポット一覧(案B)試作用(docs/specs/20261221-spot-list-b.md)。台帳(PlaceMaster)に、
  * 「名前だけ」の段・詳細画面から除く理由の印(spotListExcludedReason)を付ける、制作の
- * スクリプト(企画運営2026-12-23指摘。管理者の画面は作らない)。法務確認bce08aae・97db32b7の
+ * スクリプト(企画運営2026-12-21指摘。管理者の画面は作らない)。法務確認bce08aae・97db32b7の
  * 「1つの店の売り場を除く名前の一覧」を、コードの名前の配列ではなく、この列で持つ形にした。
  * 印が付くと、一覧・サイトマップ・詳細画面はほかの除外(閉館・慰霊など)と同じ扱いになる
  * (user-site/src/lib/spot-pages.ts の placeVisibilityWhereSql 参照)。
@@ -9,7 +9,9 @@
  * どの理由も、docs/content/spot-list-exclude.md に「何を、なぜ除いたか」を制作が書き残す
  * (この列はサイトの動きを変えるためだけのもので、記録はドキュメント側)。
  *
- * 開発用DBだけで使う(本番マイグレーションは本番に出すと決めたときに別途行う)。
+ * 開発用DBでの確認と、本番に出したあとの運用の両方で使う(マイグレーションを本番に適用した
+ * あと、docs/content/spot-list-exclude.md に書き足すたびに、このスクリプトで本番の列にも
+ * 反映する。npm run prod -- を付けて実行する。セキュリティ2026-12-22指摘4)。
  *
  * 実行方法:
  *   確認モード: npx tsx prisma/set-place-spot-list-excluded.ts <台帳のID> <single_shop|private|clear>

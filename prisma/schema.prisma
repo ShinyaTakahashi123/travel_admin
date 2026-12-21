@@ -112,7 +112,7 @@ model PlaceMaster {
   closedStatus          String?   @map("closed_status")
   closedStatusCheckedAt DateTime? @map("closed_status_checked_at") @db.Date // 確かめた日
 
-  // スポット一覧(案B)の「名前だけ」の段・詳細画面から除く理由の印(企画運営2026-12-23指摘。
+  // スポット一覧(案B)の「名前だけ」の段・詳細画面から除く理由の印(企画運営2026-12-21指摘。
   // 法務確認bce08aae・97db32b7の「1つの店の売り場を除く名前の一覧」を、名前の配列ではなく
   // 台帳の列で持つ形に変更。制作のスクリプト(確認モード→--commit)で付け外しする。
   // null | "single_shop"(1つの店の売り場) | "private"(一般の人が入れない所)。
