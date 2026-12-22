@@ -472,6 +472,10 @@ model Itinerary {
   reviewedAt         DateTime? @map("reviewed_at") @db.Timestamptz
   reviewedByAdminId  String?   @map("reviewed_by_admin_id") @db.Uuid
   rejectionReason    String?   @map("rejection_reason")
+  // 承認するしおりを、Googleなどの検索サイトに載せるかどうかを管理者が決める印
+  // (docs/specs/20261222-review-index-decision.md、ユーザー決定2026-12-22)。初めはtrue
+  // (「載せる」)。管理者の画面(admin-site)でだけ変更する。プランナーには見せない・知らせない
+  searchIndexable    Boolean   @default(true) @map("search_indexable")
   // 旅のじゅんび(持ち物)。選択肢(プログラム内に用意したもの)のIDと、プランナーが
   // テキストで追加した言葉(順番つき)。どちらも未選択なら印刷時にテーマ・目的タグから自動で出す
   packingItemIds     String[]  @default([]) @map("packing_item_ids")

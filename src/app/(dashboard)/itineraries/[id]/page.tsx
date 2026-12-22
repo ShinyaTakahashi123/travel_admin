@@ -209,9 +209,17 @@ export default async function ItineraryDetailAdminPage({
         <div className="flex items-start gap-2.5 flex-wrap">
           {itinerary.sharedLinkTokenHash && <RevokeSharedLinkButton itineraryId={itinerary.id} />}
           {isPending ? (
-            <ItineraryReviewActions itineraryId={itinerary.id} title={itinerary.title} />
+            <ItineraryReviewActions
+              itineraryId={itinerary.id}
+              title={itinerary.title}
+              initialSearchIndexable={itinerary.searchIndexable}
+            />
           ) : (
-            <ItineraryModerationActions itineraryId={itinerary.id} status={itinerary.status} />
+            <ItineraryModerationActions
+              itineraryId={itinerary.id}
+              status={itinerary.status}
+              searchIndexable={itinerary.searchIndexable}
+            />
           )}
         </div>
       </div>

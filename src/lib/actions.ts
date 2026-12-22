@@ -198,9 +198,13 @@ export async function acceptInvite({
 // しおり承認・モデレーション
 // ============================================================
 
-export async function approveItinerary(itineraryId: string): Promise<ActionResult> {
+export async function approveItinerary(itineraryId: string, searchIndexable: boolean): Promise<ActionResult> {
   return run(async () => {
     const user = await requireAdmin();
+    // 検索に載せるかどうかの値は、true/falseだけを受け取る(値がないときや壊れた値は
+    // 失敗にする。「載せる」として扱わない。docs/specs/20261222-review-index-decision.md
+    // セキュリティ追記1)
+    if (typeof searchIndexable !== "boolean") fail("検索に載せるかどうかの値が正しくありません");
     // コピーしたしおりは承認できない(そもそもpendingにならない想定だが、念のため
     // 二重に防ぐ。DBのCHECK制約が最後の砦。セキュリティ確認A-5)
     const target = await prisma.itinerary.findUnique({ where: { id: itineraryId }, select: { isCopy: true } });
@@ -213,6 +217,7 @@ export async function approveItinerary(itineraryId: string): Promise<ActionResul
           reviewedAt: new Date(),
           reviewedByAdminId: user.id,
           rejectionReason: null,
+          searchIndexable,
           // statusがdraftでなくなるため、限定公開リンクも一緒に止める(2重の守り。
           // 通常はsetVisibility("public")の時点で既に止まっている想定。セキュリティ指摘2026-10-25)
           sharedLinkTokenHash: null,
@@ -227,7 +232,7 @@ export async function approveItinerary(itineraryId: string): Promise<ActionResul
           action: "approve",
           targetType: "itinerary",
           targetId: itineraryId,
-          detail: { title: updated.title },
+          detail: { title: updated.title, searchIndexable },
         },
       });
       return updated;
@@ -334,6 +339,51 @@ export async function rejectItinerary(itineraryId: string, reason: string): Prom
     } catch (err) {
       console.error("[rejectItinerary] 通知メールの送信に失敗しました:", err);
     }
+  });
+}
+
+// 切り替えの理由メモ(任意入力)の文字数の上限(docs/specs/20261222-review-index-decision.md
+// 法務追記: 任意の入力、短い文字数の上限つき)
+const SEARCH_INDEXABLE_REASON_MAX_LENGTH = 200;
+
+// 承認したあとに、検索に載せるかどうかを管理者が切り替える
+// (docs/specs/20261222-review-index-decision.md セキュリティ追記1・2、法務追記)。
+// 変えられるのは管理者の画面だけ。受け取るのはしおりのid(UUID)とtrue/falseだけ
+export async function setSearchIndexable(
+  itineraryId: string,
+  value: boolean,
+  reason?: string
+): Promise<ActionResult> {
+  return run(async () => {
+    const user = await requireAdmin();
+    if (typeof value !== "boolean") fail("検索に載せるかどうかの値が正しくありません");
+    const trimmedReason = reason?.trim().slice(0, SEARCH_INDEXABLE_REASON_MAX_LENGTH) || undefined;
+
+    await prisma.$transaction(async (tx) => {
+      const current = await tx.itinerary.findUnique({ where: { id: itineraryId }, select: { title: true, searchIndexable: true } });
+      if (!current) fail("しおりが見つかりません");
+      const updated = await tx.itinerary.update({
+        where: { id: itineraryId },
+        data: { searchIndexable: value },
+        select: { title: true },
+      });
+      await tx.adminAuditLog.create({
+        data: {
+          adminId: user.id,
+          action: "set_search_indexable",
+          targetType: "itinerary",
+          targetId: itineraryId,
+          detail: {
+            title: updated.title,
+            before: current.searchIndexable,
+            after: value,
+            ...(trimmedReason ? { reason: trimmedReason } : {}),
+          },
+        },
+      });
+    });
+    revalidatePath("/itineraries");
+    revalidatePath(`/itineraries/${itineraryId}`);
   });
 }
 

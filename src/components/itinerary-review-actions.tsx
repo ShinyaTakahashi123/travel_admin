@@ -21,10 +21,22 @@ function composeReason(selectedLabels: Set<string>): string {
   return [REJECTION_GREETING, ...bodies, REJECTION_CLOSING].join("\n\n");
 }
 
-export function ItineraryReviewActions({ itineraryId, title }: { itineraryId: string; title: string }) {
+export function ItineraryReviewActions({
+  itineraryId,
+  title,
+  initialSearchIndexable,
+}: {
+  itineraryId: string;
+  title: string;
+  // 承認の画面を開いた時点の、このしおりの「検索に載せる」の値(見直しの審査で
+  // 「載せる」に戻さないため、ここに固定値を書かず呼び出し元から渡す。
+  // docs/specs/20261222-review-index-decision.md セキュリティ追記3)
+  initialSearchIndexable: boolean;
+}) {
   const router = useRouter();
   const [reason, setReason] = useState("");
   const [selectedTemplates, setSelectedTemplates] = useState<Set<string>>(new Set());
+  const [searchIndexable, setSearchIndexable] = useState(initialSearchIndexable);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -45,7 +57,7 @@ export function ItineraryReviewActions({ itineraryId, title }: { itineraryId: st
     setError(null);
     startTransition(async () => {
       try {
-        const result = await approveItinerary(itineraryId);
+        const result = await approveItinerary(itineraryId, searchIndexable);
         if (!result.ok) {
           setError(result.error);
           return;
@@ -133,6 +145,29 @@ export function ItineraryReviewActions({ itineraryId, title }: { itineraryId: st
           </div>
         </DialogContent>
       </Dialog>
+      <div className="flex items-center gap-1.5 bg-muted rounded-lg p-1">
+        <span className="text-xs font-bold text-muted-foreground px-1.5">検索に</span>
+        <button
+          type="button"
+          onClick={() => setSearchIndexable(true)}
+          disabled={isPending}
+          className={`text-sm font-bold px-3 py-1.5 rounded-md ${
+            searchIndexable ? "bg-white shadow-sm text-foreground" : "text-muted-foreground"
+          }`}
+        >
+          載せる
+        </button>
+        <button
+          type="button"
+          onClick={() => setSearchIndexable(false)}
+          disabled={isPending}
+          className={`text-sm font-bold px-3 py-1.5 rounded-md ${
+            !searchIndexable ? "bg-white shadow-sm text-foreground" : "text-muted-foreground"
+          }`}
+        >
+          載せない
+        </button>
+      </div>
       <button
         onClick={handleApprove}
         disabled={isPending}
