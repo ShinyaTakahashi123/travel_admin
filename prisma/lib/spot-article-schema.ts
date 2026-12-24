@@ -72,8 +72,12 @@ function checkSection(v: unknown, path: string): ArticleSection {
     fail(`${path}.paragraphs`, "は1〜10件の配列にしてください");
   }
   const paragraphs = o.paragraphs.map((p, i) => checkPlainString(p, `${path}.paragraphs[${i}]`, 1, 500));
-  if (!Array.isArray(o.sources) || o.sources.length === 0 || o.sources.length > 5) {
-    fail(`${path}.sources`, "は1〜5件の配列にしてください");
+  // 駐車場・開館時間・祈りなど、場所ごとの出典が要らない決まった一文だけの見出しは
+  // 出典0件を認める(法務2026-12-24指摘。登録の道具で関係のない出典を補うと、その団体が
+  // その文を書いたように見えてしまうため、無理に補わせない。user-site側の読み込み時の
+  // 確かめ(src/lib/spot-article.ts)も同じく0件を許すようにそろえてある)
+  if (!Array.isArray(o.sources) || o.sources.length > 5) {
+    fail(`${path}.sources`, "は0〜5件の配列にしてください");
   }
   const sources = o.sources.map((s, i) => checkSource(s, `${path}.sources[${i}]`));
   return { heading, paragraphs, sources };
