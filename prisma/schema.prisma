@@ -144,7 +144,7 @@ model PlaceMasterArticle {
   title         String
   leadText      String    @map("lead_text")
   // [{ heading: string, paragraphs: string[], sources: [{ url: string, seenAt: "YYYY-MM-DD", siteName: string }] }]
-  // の配列(JSON)。urlはhttps:のみ(セキュリティ指摘2)。本文中にリンクは作らない
+  // の配列(JSON)。urlはhttp:かhttps:のみ(セキュリティ指摘2。new URLのprotocolで判定、2026-12-24に http: も許可)。本文中にリンクは作らない
   sections      Json
   // 開業した年月("YYYY-MM"。法務2026-12-21確認(a)。「新しくできた所」の絞り込み・バッジに使う。
   // 開業から1年を過ぎたら自動で対象から外す(サーバー側で判定、保存はしない)
